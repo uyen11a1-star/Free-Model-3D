@@ -71,6 +71,10 @@ Xoay/zoom/pan bằng chuột và cảm ứng, nút Reset, Wireframe, Tự xoay, 
 ## Giấy phép
 Mã nguồn: MIT. Model: theo `license` của từng model, mặc định **CC BY-NC 4.0** (phi thương mại, được chỉnh sửa/chia sẻ lại, phải ghi công). Model cộng đồng sau này phải do người đăng chọn giấy phép và xác nhận quyền chia sẻ; model không rõ nguồn gốc không được tự gắn giấy phép.
 
+## Báo lỗi
+Nút **⚑ Báo lỗi model này** (trang model, kèm thông báo lỗi viewer) và liên kết **Báo lỗi / góp ý** ở footer mở trang tạo Issue của repo với nội dung chẩn đoán điền sẵn (model, trình duyệt, màn hình, GPU, thông báo lỗi). Không gửi gì tự động, không cần backend hay token; người báo xem lại rồi tự bấm Submit (cần tài khoản GitHub miễn phí). Đổi repo nhận báo lỗi bằng hằng số `REPO` ở đầu `assets/js/common.js`. Xem báo lỗi ở tab **Issues** của repo.
+Lưu ý: khi sửa JS/CSS, tăng số `?v=` trong các file `.html` để trình duyệt tải bản mới.
+
 ## Model nặng: đóng gói ZIP (giữ nguyên 100% chất lượng)
 Để model chi tiết cao nhẹ hơn mà **không giảm mặt/chất lượng**, nén `model.glb` thành `model.zip` (deflate, không mất dữ liệu; thường nhỏ hơn 3–4 lần) và đặt `"model": "model.zip"`, `"format": ["GLB"]` trong metadata.
 - ZIP phải chứa **đúng 1 file `.glb`** ở thư mục gốc (không thư mục con, tên chỉ gồm chữ, số, `.`, `_`, `-`).

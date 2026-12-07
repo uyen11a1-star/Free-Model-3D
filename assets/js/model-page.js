@@ -19,8 +19,11 @@ else {
     ['Kích thước', m.dimensions ? m.dimensions.map(v => +v.toPrecision(4)).join(' × ') + ' (đơn vị model)' : 'Chưa có dữ liệu'], ['Danh mục', m.category], ['Ngày đăng', m.date || '—']];
   const dlUrl = m.model;
   const dl = el('a', { class: 'dl', href: dlUrl, download: m.modelFile }, el('span', { text: m.archive ? 'Tải xuống ZIP (chứa ' + m.innerFile + ') · ' + fmtBytes(m.sizeBytes) : 'Tải xuống ' + m.format[0] + ' · ' + fmtBytes(m.sizeBytes) }));
+  const rep = el('a', { class: 'rep', href: '#', target: '_blank', rel: 'noopener', text: '⚑ Báo lỗi model này' });
+  rep.addEventListener('click', () => { rep.href = FM.reportUrl({ kind: 'model', model: m, error: window.__lastError }); });
+  rep.href = FM.reportUrl({ kind: 'model', model: m });
   const info = el('div', { class: 'info' }, el('h1', { text: m.name }), el('div', { class: 'by', text: 'Tác giả: ' + m.author }), el('p', { class: 'd', text: m.description }), dl,
-    el('table', { class: 'sp' }, rows.map(([a, b]) => el('tr', {}, el('td', { text: a }), el('td', { text: b })))),
+    el('div', { style: 'text-align:center;margin-top:10px' }, rep), el('table', { class: 'sp' }, rows.map(([a, b]) => el('tr', {}, el('td', { text: a }), el('td', { text: b })))),
     el('div', { class: 'lic' }, el('b', { text: 'Giấy phép: ' }), lic ? el('a', { href: lic[1], target: '_blank', rel: 'noopener', text: lic[0] }) : m.license, el('div', { style: 'margin-top:6px', text: lic ? lic[2] + ' Ghi công: "' + m.name + '" bởi ' + m.author + '.' : 'Xem điều khoản với tác giả trước khi sử dụng.' })),
     el('div', { class: 'pv' }, el('img', { src: m.preview, alt: 'Ảnh preview ' + m.name, width: 84, height: 63 }), el('span', { text: 'Ảnh preview' })));
   app.replaceChildren(el('div', { class: 'crumb' }, el('a', { href: 'index.html', text: 'Thư viện' }), ' / ', m.category, ' / ', m.name),
@@ -78,8 +81,8 @@ else {
       renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); stage.append(el('div', { class: 'ovl err', text: 'Mất ngữ cảnh WebGL (thiếu bộ nhớ GPU). Tải lại trang để xem tiếp.' })); });
       window.__viewerReady = true;
     } catch (e) {
-      console.error(e);
-      stage.replaceChildren(el('div', { class: 'ovl' }, el('div', { class: 'err', text: 'Không thể hiển thị model: ' + (e && e.message ? e.message : e) + '. Bạn vẫn có thể tải file bằng nút Download.' })));
+      console.error(e); window.__lastError = e && e.message ? e.message : String(e);
+      stage.replaceChildren(el('div', { class: 'ovl' }, el('a', { class: 'dl', style: 'width:auto;padding:0 22px;height:42px;font-size:15px;pointer-events:auto;order:2', href: FM.reportUrl({ kind: 'model', model: m, error: window.__lastError }), target: '_blank', rel: 'noopener', text: '⚑ Báo lỗi này' }), el('div', { class: 'err', text: 'Không thể hiển thị model: ' + (e && e.message ? e.message : e) + '. Bạn vẫn có thể tải file bằng nút Download.' })));
     }
   }
 }

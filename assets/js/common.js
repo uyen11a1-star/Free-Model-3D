@@ -1,6 +1,20 @@
 /* Tiện ích dùng chung. Mọi dữ liệu từ metadata đều được chèn bằng textContent (không innerHTML) để tránh XSS. */
 (function () {
+  const REPO = 'uyen11a1-star/Free-Model-3D';   // đổi nếu bạn đổi tên repo/tài khoản
+  function gpu() { try { const c = document.createElement('canvas'), g = c.getContext('webgl2') || c.getContext('webgl'); if (!g) return 'không có WebGL'; const e = g.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'WebGL (ẩn tên GPU)'; } catch { return 'không rõ'; } }
   window.FM = {
+    /* Mở trang tạo Issue trên GitHub đã điền sẵn thông tin chẩn đoán. Không gửi gì tự động, không cần token/backend:
+       người dùng xem lại nội dung rồi tự bấm "Submit" (cần tài khoản GitHub miễn phí). */
+    reportUrl(opt) {
+      opt = opt || {}; const m = opt.model;
+      const lines = ['**Mô tả lỗi / góp ý** (hãy viết thêm ở đây):', '', '', '---', '<details><summary>Thông tin chẩn đoán (tự động)</summary>', '',
+        '- Trang: ' + location.href, m ? '- Model: ' + m.name + ' (`' + m.id + '`), ' + m.format.join('/') + ', ' + FM.fmtBytes(m.sizeBytes) + (m.triangles ? ', ' + m.triangles + ' tam giác' : '') : null,
+        opt.error ? '- Lỗi: `' + String(opt.error).slice(0, 400).replace(/`/g, "'") + '`' : null,
+        '- Trình duyệt: ' + navigator.userAgent, '- Màn hình: ' + screen.width + 'x' + screen.height + ' @' + (devicePixelRatio || 1) + 'x',
+        '- RAM (ước tính): ' + (navigator.deviceMemory ? '≥' + navigator.deviceMemory + ' GB' : 'không rõ'), '- GPU: ' + gpu(), '', '</details>'].filter(x => x != null);
+      const title = (opt.kind === 'model' && m ? '[Lỗi model] ' + m.name : '[Báo lỗi] ') + (opt.error ? ': ' + String(opt.error).slice(0, 70) : '');
+      return 'https://github.com/' + REPO + '/issues/new?labels=' + encodeURIComponent(opt.kind === 'model' ? 'bug,model' : 'bug') + '&title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(lines.join('\n'));
+    },
     el(tag, attrs, ...kids) {
       const e = document.createElement(tag);
       for (const [k, v] of Object.entries(attrs || {})) { if (v == null || v === false) continue; if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v; else e.setAttribute(k, v === true ? '' : v); }
@@ -22,6 +36,7 @@
       return FM.el('a', { class: 'card', href: 'model.html?id=' + encodeURIComponent(m.id) }, im, tx);
     }
   };
+  const fc = document.querySelector('footer .cols'); if (fc) fc.append(FM.el('div', {}, FM.el('a', { href: FM.reportUrl(), target: '_blank', rel: 'noopener', text: 'Báo lỗi / góp ý' })));
   const page = location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('nav.main a').forEach(a => { if (a.getAttribute('href') === page || (page === 'model.html' && a.dataset.n === 'home')) a.classList.add('on'); });
 })();

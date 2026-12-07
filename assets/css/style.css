@@ -49,3 +49,5 @@ table.sp{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}tabl
 .prose{max-width:760px;padding:34px 0}.prose h1{font-size:36px;margin:0 0 10px}.prose h2{margin-top:34px;font-size:22px}.prose p,.prose li{color:#c9c9d3}.prose code{background:var(--bg3);padding:2px 6px;border-radius:6px}
 @media(max-width:860px){.detail{grid-template-columns:1fr}.stage{aspect-ratio:1/1;max-height:62vh}nav.main a{padding:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.rep{color:var(--mut);font-size:14px;text-decoration:underline;text-decoration-color:#ffffff33}.rep:hover{color:var(--acc)}
