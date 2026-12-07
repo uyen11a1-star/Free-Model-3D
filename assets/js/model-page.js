@@ -9,8 +9,10 @@ const m = models.find(x => x.id === id);
 if (!m) { fail(id ? 'Không tìm thấy model "' + id + '".' : 'Thiếu tham số id. Ví dụ: model.html?id=ancient-tree'); }
 else {
   document.title = m.name + ' – Free Model 3D';
+  if (new URLSearchParams(location.search).has('capture')) document.body.classList.add('capture');
+  FM.track('/m/' + m.id, m.name);
   const lic = LIC[m.license];
-  const loadBox = el('div', { class: 'ovl' }, el('img', { src: m.preview, alt: '' }), el('div', { text: 'Model chỉ được tải khi bạn bấm xem (tiết kiệm dung lượng)' }),
+  const loadBox = el('div', { class: 'ovl' }, m.preview ? el('img', { src: m.preview, alt: '' }) : null, el('div', { text: 'Model chỉ được tải khi bạn bấm xem (tiết kiệm dung lượng)' }),
     el('button', { class: 'dl', type: 'button', style: 'width:auto;padding:0 26px;height:46px;pointer-events:auto', text: 'Xem 3D · tải ' + fmtBytes(m.sizeBytes) }), (m.uncompressedBytes || m.sizeBytes) > 20e6 ? el('div', { style: 'font-size:13px', text: 'Model chi tiết cao (' + fmtNum(m.triangles) + ' tam giác) – máy yếu có thể chậm, bạn vẫn tải được file về.' }) : null);
   const stage = el('div', { class: 'stage' }, loadBox);
   const tools = el('div', { class: 'tools', hidden: true });
@@ -19,13 +21,16 @@ else {
     ['Kích thước', m.dimensions ? m.dimensions.map(v => +v.toPrecision(4)).join(' × ') + ' (đơn vị model)' : 'Chưa có dữ liệu'], ['Danh mục', m.category], ['Ngày đăng', m.date || '—']];
   const dlUrl = m.model;
   const dl = el('a', { class: 'dl', href: dlUrl, download: m.modelFile }, el('span', { text: m.archive ? 'Tải xuống ZIP (chứa ' + m.innerFile + ') · ' + fmtBytes(m.sizeBytes) : 'Tải xuống ' + m.format[0] + ' · ' + fmtBytes(m.sizeBytes) }));
+  dl.addEventListener('click', () => FM.track('/dl/' + m.id, 'Tải ' + m.name, true));
+  const stat = el('div', { class: 'stat' });
+  FM.counts(['/dl/' + m.id, '/m/' + m.id]).then(([d, v]) => { const parts = []; if (d) parts.push('⬇ ' + fmtNum(d.count) + ' lượt tải'); if (v) parts.push('👁 ' + fmtNum(v.count) + ' lượt xem'); if (parts.length) stat.textContent = parts.join('  ·  '); });
   const rep = el('a', { class: 'rep', href: '#', target: '_blank', rel: 'noopener', text: '⚑ Báo lỗi model này' });
   rep.addEventListener('click', () => { rep.href = FM.reportUrl({ kind: 'model', model: m, error: window.__lastError }); });
   rep.href = FM.reportUrl({ kind: 'model', model: m });
-  const info = el('div', { class: 'info' }, el('h1', { text: m.name }), el('div', { class: 'by', text: 'Tác giả: ' + m.author }), el('p', { class: 'd', text: m.description }), dl,
+  const info = el('div', { class: 'info' }, el('h1', { text: m.name }), el('div', { class: 'by', text: 'Tác giả: ' + m.author }), el('p', { class: 'd', text: m.description }), dl, stat,
     el('div', { style: 'text-align:center;margin-top:10px' }, rep), el('table', { class: 'sp' }, rows.map(([a, b]) => el('tr', {}, el('td', { text: a }), el('td', { text: b })))),
     el('div', { class: 'lic' }, el('b', { text: 'Giấy phép: ' }), lic ? el('a', { href: lic[1], target: '_blank', rel: 'noopener', text: lic[0] }) : m.license, el('div', { style: 'margin-top:6px', text: lic ? lic[2] + ' Ghi công: "' + m.name + '" bởi ' + m.author + '.' : 'Xem điều khoản với tác giả trước khi sử dụng.' })),
-    el('div', { class: 'pv' }, el('img', { src: m.preview, alt: 'Ảnh preview ' + m.name, width: 84, height: 63 }), el('span', { text: 'Ảnh preview' })));
+    m.preview ? el('div', { class: 'pv' }, el('img', { src: m.preview, alt: 'Ảnh preview ' + m.name, width: 84, height: 63 }), el('span', { text: 'Ảnh preview' })) : null);
   app.replaceChildren(el('div', { class: 'crumb' }, el('a', { href: 'index.html', text: 'Thư viện' }), ' / ', m.category, ' / ', m.name),
     el('div', { class: 'detail' }, el('div', {}, stage, el('div', { class: 'help', text: 'Kéo để xoay · cuộn/chụm để zoom · chuột phải hoặc hai ngón để di chuyển' })), info));
   const rel = models.filter(x => x.id !== m.id).sort((a, b) => (b.category === m.category) - (a.category === m.category)).slice(0, 4);
@@ -33,25 +38,55 @@ else {
   loadBox.querySelector('button').onclick = () => startViewer();
   if (new URLSearchParams(location.search).has('autoload')) startViewer();
 
-  async function loadZip(GLTFLoader, bar, msg) {
-    // Tải ZIP (nén không mất dữ liệu) rồi giải nén ngay trong trình duyệt; model giữ nguyên 100% chất lượng.
-    const r = await fetch(m.model); if (!r.ok) throw new Error('Không tải được file model (HTTP ' + r.status + ')');
+  async function fetchBytes(url, bar) {
+    const r = await fetch(url); if (!r.ok) throw new Error('Không tải được file model (HTTP ' + r.status + ')');
     const total = +r.headers.get('content-length') || m.sizeBytes, chunks = []; let got = 0; const rd = r.body.getReader();
     for (;;) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); got += value.length; bar.style.width = Math.min(95, got / total * 95) + '%'; }
-    const zip = new Uint8Array(got); let o = 0; for (const c of chunks) { zip.set(c, o); o += c.length; }
-    msg.textContent = 'Đang giải nén…'; await new Promise(r => setTimeout(r, 30));
-    const { unzipSync } = await import('../vendor/fflate/fflate.js');
-    const files = unzipSync(zip, { filter: f => f.name === m.innerFile && f.originalSize <= 300e6 });
-    const data = files[m.innerFile]; if (!data) throw new Error('Không tìm thấy ' + m.innerFile + ' trong ZIP');
-    bar.style.width = '100%'; msg.textContent = 'Đang dựng model…';
-    return new Promise((res, rej) => new GLTFLoader().parse(data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength), '', res, rej));
+    const out = new Uint8Array(got); let o = 0; for (const c of chunks) { out.set(c, o); o += c.length; } return out;
+  }
+  const ab = u8 => u8.buffer.slice(u8.byteOffset, u8.byteOffset + u8.byteLength);
+  const MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp' };
+  async function loadObject(THREE, bar, msg) {
+    // Tải file (ZIP được giải nén ngay trong trình duyệt, không mất dữ liệu) rồi dựng bằng loader đúng định dạng.
+    const kind = m.kind || (m.modelFile.split('.').pop().toLowerCase());
+    const base = new URL(m.model, location.href).href.replace(/[^/]*$/, ''); const blobs = {}; let main, mtlText = null;
+    if (m.archive) {
+      const zip = await fetchBytes(m.model, bar); msg.textContent = 'Đang giải nén…'; await new Promise(r => setTimeout(r, 30));
+      const { unzipSync } = await import('../vendor/fflate/fflate.js');
+      const files = unzipSync(zip, { filter: f => f.originalSize <= 300e6 });
+      main = files[m.innerFile]; if (!main) throw new Error('Không tìm thấy ' + m.innerFile + ' trong ZIP');
+      for (const [n, d] of Object.entries(files)) { if (n === m.innerFile) continue; const e = n.split('.').pop().toLowerCase(); if (e === 'mtl') mtlText = mtlText ?? new TextDecoder().decode(d); else blobs[n] = URL.createObjectURL(new Blob([d], { type: MIME[e] || 'application/octet-stream' })); }
+    } else {
+      main = await fetchBytes(m.model, bar);
+      const mtl = (m.files || []).find(f => /\.mtl$/i.test(f.path)); if (mtl) { const r = await fetch(mtl.path); if (r.ok) mtlText = await r.text(); }
+    }
+    bar.style.width = '100%'; msg.textContent = 'Đang dựng model…'; await new Promise(r => setTimeout(r, 30));
+    const mgr = new THREE.LoadingManager(); mgr.setURLModifier(u => blobs[decodeURIComponent(u.split('?')[0].split('/').pop())] || u);
+    let obj;
+    if (kind === 'glb' || kind === 'gltf') {
+      const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+      obj = (await new Promise((res, rej) => new GLTFLoader(mgr).parse(kind === 'gltf' ? new TextDecoder().decode(main) : ab(main), base, res, rej))).scene;
+    } else if (kind === 'obj') {
+      const { OBJLoader } = await import('three/addons/loaders/OBJLoader.js'); const L = new OBJLoader(mgr);
+      if (mtlText) { const { MTLLoader } = await import('three/addons/loaders/MTLLoader.js'); const mats = new MTLLoader(mgr).setResourcePath(base).parse(mtlText, base); mats.preload(); L.setMaterials(mats); }
+      obj = L.parse(new TextDecoder().decode(main));
+      obj.traverse(o => { if (o.isMesh) { if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals(); if (!mtlText) o.material = new THREE.MeshStandardMaterial({ color: 0xcfd2da, roughness: 0.6, metalness: 0.1 }); } });
+    } else if (kind === 'stl' || kind === 'ply') {
+      const g = kind === 'stl' ? new (await import('three/addons/loaders/STLLoader.js')).STLLoader().parse(ab(main)) : new (await import('three/addons/loaders/PLYLoader.js')).PLYLoader().parse(ab(main));
+      if (kind === 'stl' || !g.attributes.normal) g.computeVertexNormals();   // STL hay có pháp tuyến 0 trong file → luôn tính lại
+      obj = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: g.attributes.color ? 0xffffff : 0xcfd2da, vertexColors: !!g.attributes.color, roughness: 0.6, metalness: 0.1, side: THREE.DoubleSide }));
+    } else if (kind === 'fbx') {
+      const { FBXLoader } = await import('three/addons/loaders/FBXLoader.js'); obj = new FBXLoader(mgr).parse(ab(main), base);
+    } else throw new Error('Định dạng chưa hỗ trợ: ' + kind);
+    const root = new THREE.Group(); root.add(obj);
+    if (m.upAxis === 'z' || (!m.upAxis && (kind === 'stl' || kind === 'ply'))) root.rotation.x = -Math.PI / 2;   // STL/PLY thường là Z-up
+    return root;
   }
   async function startViewer() {
     const bar = el('i'); const msg = el('div', { text: 'Đang tải thư viện 3D…' });
     loadBox.replaceChildren(msg, el('div', { class: 'bar-p' }, bar));
     try {
       const THREE = await import('three');
-      const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
       const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
       msg.textContent = 'Đang tải model…';
       const low = (navigator.deviceMemory && navigator.deviceMemory <= 4) || /Android|iPhone|iPad/i.test(navigator.userAgent);
@@ -60,10 +95,9 @@ else {
       renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
       const scene = new THREE.Scene(); const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 5000);
       scene.add(new THREE.HemisphereLight(0xffffff, 0x2a2a35, 1.1)); const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(3, 6, 4); scene.add(sun);
-      const gltf = m.archive ? await loadZip(GLTFLoader, bar, msg) : await new Promise((res, rej) => new GLTFLoader().load(m.model, res, ev => { if (ev.lengthComputable) { bar.style.width = (ev.loaded / ev.total * 100) + '%'; } }, e => rej(e.message ? e : new Error('Không tải được file model'))));
-      const obj = gltf.scene; scene.add(obj);
-      const box = new THREE.Box3().setFromObject(obj), size = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3()), R = Math.max(size.length() / 2, 1e-3);
-      obj.position.sub(ctr); // đưa tâm model về gốc
+      const obj = await loadObject(THREE, bar, msg); scene.add(obj);
+      obj.updateMatrixWorld(true); const box = new THREE.Box3().setFromObject(obj), size = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3()), R = Math.max(size.length() / 2, 1e-3);
+      obj.updateMatrixWorld(true); obj.position.sub(ctr); // đưa tâm model về gốc
       const mats = []; obj.traverse(o => { if (o.isMesh) { mats.push(o.material); } });
       const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true; controls.screenSpacePanning = true;
       const home = () => { camera.position.set(R * 1.1, R * 0.75, R * 1.5).multiplyScalar(1.15); controls.target.set(0, 0, 0); camera.near = R / 200; camera.far = R * 60; camera.updateProjectionMatrix(); controls.minDistance = R * 0.2; controls.maxDistance = R * 8; controls.update(); };

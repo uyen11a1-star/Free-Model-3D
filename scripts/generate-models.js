@@ -13,7 +13,10 @@ const MAX_BYTES = 90 * 1024 * 1024;      // GitHub chặn file >100 MB; cảnh b
 const WARN_BYTES = 25 * 1024 * 1024;     // trên mức này sẽ báo "nặng" cho điện thoại
 const MAX_PREVIEW = 600 * 1024;
 const REQUIRED = ['id', 'name', 'description', 'author', 'category', 'format', 'model', 'preview', 'license'];
-const FORMATS = { glb: 'GLB', gltf: 'GLTF', zip: 'ZIP' };   // zip = nén không mất dữ liệu, bên trong là đúng 1 file .glb. OBJ: mở rộng sau (xem README)
+const FORMATS = { glb: 'GLB', gltf: 'GLTF', obj: 'OBJ', stl: 'STL', ply: 'PLY', fbx: 'FBX', zip: 'ZIP' };   // zip = nén không mất dữ liệu, bên trong 1 file model + file phụ (.mtl/.bin/texture)
+const MODEL_EXT = new Set(['glb', 'gltf', 'obj', 'stl', 'ply', 'fbx']);
+const COMPANION_EXT = new Set(['mtl', 'bin', 'png', 'jpg', 'jpeg', 'webp']);
+const ALLOW_MISSING_PREVIEW = process.argv.includes('--allow-missing-preview');   // dùng khi CI sẽ tự tạo preview
 const MAX_UNZIPPED = 300 * 1024 * 1024;     // chặn zip-bomb
 const ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const FILE_RE = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;      // chỉ tên file trong cùng thư mục, không có / hay ..
@@ -33,8 +36,8 @@ function safeFile(dir, name, id, field) {
   return { full, size: st.size };
 }
 
-function readZipGlb(file) {
-  // Đọc central directory, yêu cầu đúng 1 entry .glb (tên phẳng, không thư mục). Không giải nén ra đĩa.
+function readZip(file) {
+  // Đọc central directory (không giải nén ra đĩa). Cho phép: đúng 1 file model + các file phụ (.mtl/.bin/texture), tên phẳng.
   const b = fs.readFileSync(file); let e = -1;
   for (let i = b.length - 22; i >= Math.max(0, b.length - 65557); i--) if (b.readUInt32LE(i) === 0x06054b50) { e = i; break; }
   if (e < 0) throw new Error('không phải file ZIP hợp lệ');
@@ -46,13 +49,65 @@ function readZipGlb(file) {
     ents.push({ name, method, csize, usize, off }); p += 46 + nl + xl + cl;
   }
   const files = ents.filter(x => !x.name.endsWith('/'));
-  if (files.length !== 1 || !/^[A-Za-z0-9][A-Za-z0-9._-]*\.glb$/i.test(files[0].name)) throw new Error('zip phải chứa đúng 1 file .glb ở thư mục gốc (tên chỉ gồm chữ, số, ., _, -), tìm thấy: ' + files.map(x => x.name).join(', '));
-  const f = files[0]; if (f.usize > MAX_UNZIPPED) throw new Error('file giải nén ' + (f.usize / 1048576).toFixed(0) + ' MB vượt giới hạn ' + MAX_UNZIPPED / 1048576 + ' MB');
-  const nl = b.readUInt16LE(f.off + 26), xl = b.readUInt16LE(f.off + 28), data = b.slice(f.off + 30 + nl + xl, f.off + 30 + nl + xl + f.csize);
+  for (const f of files) if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(f.name)) throw new Error('tên file trong zip không hợp lệ (chỉ chữ, số, ., _, -; không thư mục con): ' + f.name);
+  const extOf = f => path.extname(f.name).slice(1).toLowerCase();
+  const mains = files.filter(f => MODEL_EXT.has(extOf(f)));
+  if (mains.length !== 1) throw new Error('zip phải chứa đúng 1 file model (' + [...MODEL_EXT].join('/') + '), tìm thấy ' + mains.length + ': ' + files.map(x => x.name).join(', '));
+  const bad = files.filter(f => f !== mains[0] && !COMPANION_EXT.has(extOf(f)));
+  if (bad.length) throw new Error('zip có file không được phép: ' + bad.map(x => x.name).join(', ') + ' (cho phép file phụ: ' + [...COMPANION_EXT].join(', ') + ')');
+  const total = files.reduce((a, f) => a + f.usize, 0); if (total > MAX_UNZIPPED) throw new Error('tổng dung lượng giải nén ' + (total / 1048576).toFixed(0) + ' MB vượt giới hạn ' + MAX_UNZIPPED / 1048576 + ' MB');
+  const f = mains[0], nl = b.readUInt16LE(f.off + 26), xl = b.readUInt16LE(f.off + 28), data = b.slice(f.off + 30 + nl + xl, f.off + 30 + nl + xl + f.csize);
   const raw = f.method === 0 ? data : f.method === 8 ? zlib.inflateRawSync(data, { maxOutputLength: MAX_UNZIPPED + 1 }) : (() => { throw new Error('phương thức nén zip ' + f.method + ' chưa hỗ trợ (dùng deflate)'); })();
   if (raw.length !== f.usize) throw new Error('kích thước sau giải nén không khớp');
-  return { name: f.name, buf: raw };
+  return { name: f.name, ext: extOf(f), buf: raw, all: files.map(x => x.name), total };
 }
+// ---- thống kê cho các định dạng khác GLB: chỉ báo số liệu đọc được chính xác, không đoán
+function bbox() { return { min: [Infinity, Infinity, Infinity], max: [-Infinity, -Infinity, -Infinity], add(x, y, z) { const m = this.min, M = this.max; if (x < m[0]) m[0] = x; if (y < m[1]) m[1] = y; if (z < m[2]) m[2] = z; if (x > M[0]) M[0] = x; if (y > M[1]) M[1] = y; if (z > M[2]) M[2] = z; }, dims() { return isFinite(this.min[0]) ? [0, 1, 2].map(i => +(this.max[i] - this.min[i]).toFixed(4)) : null; } }; }
+function objInfo(buf) {
+  const t = buf.toString('utf8'), bb = bbox(); let v = 0, tris = 0;
+  for (const line of t.split('\n')) {
+    if (line.startsWith('v ')) { const p = line.trim().split(/\s+/); bb.add(+p[1], +p[2], +p[3]); v++; }
+    else if (line.startsWith('f ')) { const k = line.trim().split(/\s+/).length - 1; if (k >= 3) tris += k - 2; }
+  }
+  if (!v) throw new Error('OBJ không có đỉnh nào');
+  return { triangles: tris, vertices: v, dimensions: bb.dims(), meshes: null, materials: null, animations: 0 };
+}
+function stlInfo(buf) {
+  const bb = bbox();
+  if (buf.length >= 84 && buf.length === 84 + 50 * buf.readUInt32LE(80)) {
+    const n = buf.readUInt32LE(80);
+    for (let i = 0; i < n; i++) { const o = 84 + i * 50 + 12; for (let k = 0; k < 3; k++) bb.add(buf.readFloatLE(o + k * 12), buf.readFloatLE(o + k * 12 + 4), buf.readFloatLE(o + k * 12 + 8)); }
+    return { triangles: n, vertices: n * 3, dimensions: bb.dims(), meshes: 1, materials: null, animations: 0 };
+  }
+  const t = buf.toString('utf8'); if (!/^\s*solid/.test(t)) throw new Error('không phải STL hợp lệ');
+  let n = 0; const re = /vertex\s+(\S+)\s+(\S+)\s+(\S+)/g; let m; while ((m = re.exec(t))) bb.add(+m[1], +m[2], +m[3]);
+  n = (t.match(/facet\s+normal/g) || []).length; return { triangles: n, vertices: n * 3, dimensions: bb.dims(), meshes: 1, materials: null, animations: 0 };
+}
+const PLY_SZ = { char: 1, uchar: 1, int8: 1, uint8: 1, short: 2, ushort: 2, int16: 2, uint16: 2, int: 4, uint: 4, int32: 4, uint32: 4, float: 4, float32: 4, double: 8, float64: 8 };
+function plyRead(buf, o, ty, le) { switch (ty) { case 'char': case 'int8': return buf.readInt8(o); case 'uchar': case 'uint8': return buf.readUInt8(o); case 'short': case 'int16': return le ? buf.readInt16LE(o) : buf.readInt16BE(o); case 'ushort': case 'uint16': return le ? buf.readUInt16LE(o) : buf.readUInt16BE(o); case 'int': case 'int32': return le ? buf.readInt32LE(o) : buf.readInt32BE(o); case 'uint': case 'uint32': return le ? buf.readUInt32LE(o) : buf.readUInt32BE(o); case 'float': case 'float32': return le ? buf.readFloatLE(o) : buf.readFloatBE(o); default: return le ? buf.readDoubleLE(o) : buf.readDoubleBE(o); } }
+function plyInfo(buf) {
+  const he = buf.indexOf('end_header'); if (he < 0 || buf.slice(0, 3).toString() !== 'ply') throw new Error('không phải PLY hợp lệ');
+  const head = buf.slice(0, he).toString('utf8').split(/\r?\n/); let fmt = '', els = [];
+  for (const l of head) { const p = l.trim().split(/\s+/); if (p[0] === 'format') fmt = p[1]; else if (p[0] === 'element') els.push({ name: p[1], n: +p[2], props: [] }); else if (p[0] === 'property' && els.length) els[els.length - 1].props.push(p[1] === 'list' ? { list: true, cnt: p[2], ty: p[3], name: p[4] } : { ty: p[1], name: p[2] }); }
+  const vEl = els.find(e => e.name === 'vertex'), fEl = els.find(e => e.name === 'face'); if (!vEl) throw new Error('PLY không có vertex');
+  const bb = bbox(); let tris = null, off = buf.indexOf('\n', he) + 1;
+  if (fmt === 'ascii') {
+    const lines = buf.slice(off).toString('utf8').split(/\r?\n/); const xi = vEl.props.findIndex(p => p.name === 'x');
+    for (let i = 0; i < vEl.n; i++) { const p = lines[i].trim().split(/\s+/); bb.add(+p[xi], +p[xi + 1], +p[xi + 2]); }
+    if (fEl) { tris = 0; for (let i = 0; i < fEl.n; i++) { const k = +lines[vEl.n + i].trim().split(/\s+/)[0]; if (k >= 3) tris += k - 2; } } else tris = 0;
+  } else {
+    const le = fmt === 'binary_little_endian'; if (!le && fmt !== 'binary_big_endian') throw new Error('PLY format lạ: ' + fmt);
+    for (let i = 0; i < vEl.n; i++) { const vals = {}; for (const p of vEl.props) { if (p.list) throw new Error('PLY vertex có list, chưa hỗ trợ'); vals[p.name] = plyRead(buf, off, p.ty, le); off += PLY_SZ[p.ty]; } bb.add(vals.x, vals.y, vals.z); }
+    tris = 0;
+    if (fEl) for (let i = 0; i < fEl.n; i++) for (const p of fEl.props) { if (p.list) { const k = plyRead(buf, off, p.cnt, le); off += PLY_SZ[p.cnt] + k * PLY_SZ[p.ty]; if (p.name.startsWith('vertex_ind')) tris += Math.max(0, k - 2); } else off += PLY_SZ[p.ty]; }
+  }
+  return { triangles: tris, vertices: vEl.n, dimensions: bb.dims(), meshes: 1, materials: null, animations: 0 };
+}
+function fbxInfo(buf) {
+  const head = buf.slice(0, 20).toString('latin1'); if (!head.startsWith('Kaydara FBX Binary') && !buf.slice(0, 2000).toString('latin1').includes('FBXHeaderExtension')) throw new Error('không phải FBX hợp lệ');
+  return { triangles: null, vertices: null, dimensions: null, meshes: null, materials: null, animations: null, note: 'FBX: chưa đọc được thống kê' };
+}
+function statsFor(ext, buf) { return ext === 'glb' ? glbInfoBuf(buf) : ext === 'gltf' ? summarize(JSON.parse(buf.toString('utf8'))) : ext === 'obj' ? objInfo(buf) : ext === 'stl' ? stlInfo(buf) : ext === 'ply' ? plyInfo(buf) : fbxInfo(buf); }
 function glbInfoBuf(buf) {
   if (buf.length < 20 || buf.readUInt32LE(0) !== 0x46546c67) throw new Error('không phải GLB hợp lệ (sai magic header)');
   const len = buf.readUInt32LE(8); if (len > buf.length) throw new Error('GLB bị cắt cụt');
@@ -124,7 +179,10 @@ for (const dirName of entries) {
   for (const k of ['name', 'description', 'author', 'category', 'license']) if (typeof meta[k] !== 'string') { err(id, `"${k}" phải là chuỗi`); bad = true; }
   if (!Array.isArray(meta.format) || meta.format.some(f => typeof f !== 'string')) { err(id, '"format" phải là mảng chuỗi, ví dụ ["GLB"]'); bad = true; }
   if (bad) continue;
-  const mf = safeFile(dir, meta.model, id, 'model'); const pf = safeFile(dir, meta.preview, id, 'preview');
+  const mf = safeFile(dir, meta.model, id, 'model');
+  let pf = null, noPreview = false;
+  if (ALLOW_MISSING_PREVIEW && typeof meta.preview === 'string' && FILE_RE.test(meta.preview) && !fs.existsSync(path.join(dir, meta.preview))) { noPreview = true; pf = { size: 0 }; warn(id, 'chưa có preview, sẽ được tạo tự động'); }
+  else pf = safeFile(dir, meta.preview, id, 'preview');
   if (!mf || !pf) continue;
   const ext = path.extname(meta.model).slice(1).toLowerCase();
   if (!FORMATS[ext]) { err(id, `định dạng ".${ext}" chưa được hỗ trợ (hiện hỗ trợ: ${Object.keys(FORMATS).join(', ')})`); continue; }
@@ -133,11 +191,11 @@ for (const dirName of entries) {
   if (mf.size > MAX_BYTES) { err(id, `model ${(mf.size / 1048576).toFixed(1)} MB vượt giới hạn ${MAX_BYTES / 1048576} MB`); continue; }
   if (mf.size > WARN_BYTES) warn(id, `model ${(mf.size / 1048576).toFixed(1)} MB khá nặng cho điện thoại`);
   if (pf.size > MAX_PREVIEW) warn(id, `preview ${(pf.size / 1024).toFixed(0)} KB lớn hơn khuyến nghị ${MAX_PREVIEW / 1024} KB`);
-  let info = null, inner = null, unz = null;
+  let info = null, inner = null, unz = null, innerExt = ext, innerAll = null;
   try {
-    if (ext === 'zip') { const z = readZipGlb(mf.full); inner = z.name; unz = z.buf.length; info = glbInfoBuf(z.buf); }
-    else if (ext === 'glb') info = glbInfo(mf.full);
-    else { info = summarize(JSON.parse(fs.readFileSync(mf.full, 'utf8'))); warn(id, 'glTF rời: nhớ để .bin/texture cùng thư mục và liệt kê chúng trong "files"'); }
+    if (ext === 'zip') { const z = readZip(mf.full); inner = z.name; innerExt = z.ext; innerAll = z.all; unz = z.total; info = statsFor(z.ext, z.buf); }
+    else { info = statsFor(ext, fs.readFileSync(mf.full)); if (ext === 'gltf') warn(id, 'glTF rời: nhớ để .bin/texture cùng thư mục và liệt kê chúng trong "files"'); }
+    if (info.note) warn(id, info.note);
   } catch (e) { err(id, `không đọc được model: ${e.message}`); continue; }
   const extra = [];
   if (Array.isArray(meta.files)) for (const f of meta.files) { const s = safeFile(dir, f, id, 'files'); if (s) extra.push({ file: f, size: s.size }); }
@@ -147,7 +205,7 @@ for (const dirName of entries) {
     format: meta.format, license: meta.license, featured: meta.featured === true,
     date: typeof meta.date === 'string' ? meta.date : null,
     tags: Array.isArray(meta.tags) ? meta.tags.filter(t => typeof t === 'string') : [],
-    modelFile: meta.model, model: base + meta.model, archive: ext === 'zip', innerFile: inner, uncompressedBytes: unz, preview: base + meta.preview,
+    modelFile: meta.model, model: base + meta.model, archive: ext === 'zip', innerFile: inner, innerFiles: innerAll, kind: innerExt, upAxis: meta.upAxis === 'z' || meta.upAxis === 'y' ? meta.upAxis : null, uncompressedBytes: unz, preview: noPreview ? null : base + meta.preview, previewFile: meta.preview,
     files: extra.map(e => ({ path: base + e.file, size: e.size })),
     sizeBytes: mf.size + extra.reduce((a, e) => a + e.size, 0),
     triangles: info.triangles, vertices: info.vertices, dimensions: info.dimensions, meshes: info.meshes, materials: info.materials, animations: info.animations,

@@ -1,8 +1,32 @@
 /* Tiện ích dùng chung. Mọi dữ liệu từ metadata đều được chèn bằng textContent (không innerHTML) để tránh XSS. */
 (function () {
-  const REPO = 'uyen11a1-star/Free-Model-3D';   // đổi nếu bạn đổi tên repo/tài khoản
+  const CFG = window.FM_CONFIG || {}, REPO = CFG.repo || 'uyen11a1-star/Free-Model-3D';
   function gpu() { try { const c = document.createElement('canvas'), g = c.getContext('webgl2') || c.getContext('webgl'); if (!g) return 'không có WebGL'; const e = g.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'WebGL (ẩn tên GPU)'; } catch { return 'không rõ'; } }
+  /* ---- Đếm lượt xem/lượt tải bằng GoatCounter (miễn phí, không cookie, không cần thẻ). Gửi bằng ảnh pixel, đọc số qua JSON công khai. ---- */
+  const GC = String(CFG.goatcounter || '').trim().toLowerCase();
+  const ls = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} }, del(k) { try { localStorage.removeItem(k); } catch {} } };
+  const q0 = new URLSearchParams(location.search);
+  if (q0.has('owner')) { if (q0.get('owner') === '0') ls.del('fm_owner'); else ls.set('fm_owner', '1'); setTimeout(() => alert(q0.get('owner') === '0' ? 'Chế độ chủ web: TẮT. Lượt truy cập của bạn sẽ được tính.' : 'Chế độ chủ web: BẬT trên trình duyệt này. Lượt xem/tải của bạn sẽ KHÔNG được tính.'), 200); }
+  const isOwner = () => ls.get('fm_owner') === '1';
+  const noTrack = () => !GC || isOwner() || navigator.doNotTrack === '1' || /^(localhost|127\.\d+\.\d+\.\d+|\[::1\])$/.test(location.hostname) || location.protocol === 'file:';
+  function track(path, title, event) {
+    if (noTrack()) return;
+    const u = 'https://' + GC + '.goatcounter.com/count?p=' + encodeURIComponent(path) + '&t=' + encodeURIComponent(title || '') + (event ? '&e=true' : '') + '&r=' + encodeURIComponent(document.referrer || '') + '&s=' + [screen.width, screen.height, devicePixelRatio || 1].join(',') + '&rnd=' + Math.random().toString(36).slice(2);
+    new Image().src = u;
+  }
+  const num = v => { const n = parseInt(String(v == null ? '' : v).replace(/[^0-9]/g, ''), 10); return isNaN(n) ? 0 : n; };
+  async function counts(paths) {
+    // trả về mảng {count, unique} theo từng path, hoặc null nếu lỗi/chưa bật (thất bại thì im lặng)
+    return Promise.all(paths.map(async p => {
+      if (!GC) return null; const key = 'fm_c:' + p; try { const c = JSON.parse(sessionStorage.getItem(key) || 'null'); if (c && Date.now() - c.t < 300000) return c.v; } catch {}
+      try {
+        const r = await fetch('https://' + GC + '.goatcounter.com/counter/' + p.split('/').map(encodeURIComponent).join('/') + '.json'); if (!r.ok) return null;
+        const j = await r.json(), v = { count: num(j.count), unique: num(j.count_unique) }; try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), v })); } catch {} return v;
+      } catch { return null; }
+    }));
+  }
   window.FM = {
+    track, counts, isOwner,
     /* Mở trang tạo Issue trên GitHub đã điền sẵn thông tin chẩn đoán. Không gửi gì tự động, không cần token/backend:
        người dùng xem lại nội dung rồi tự bấm "Submit" (cần tài khoản GitHub miễn phí). */
     reportUrl(opt) {
@@ -29,7 +53,7 @@
       const j = await r.json(); return Array.isArray(j.models) ? j.models : [];
     },
     card(m) {
-      const img = FM.el('img', { src: m.preview, alt: 'Xem trước ' + m.name, loading: 'lazy', decoding: 'async', width: 640, height: 480 });
+      const img = m.preview ? FM.el('img', { src: m.preview, alt: 'Xem trước ' + m.name, loading: 'lazy', decoding: 'async', width: 640, height: 480 }) : FM.el('div', { class: 'ph', text: '3D' });
       const im = FM.el('div', { class: 'im' }, img, FM.el('span', { class: 'badge', text: m.category }));
       const tx = FM.el('div', { class: 'tx' }, FM.el('h3', { text: m.name }), FM.el('p', { text: m.description }),
         FM.el('div', { class: 'meta' }, FM.el('span', { text: m.format.join('/') }), FM.el('span', { text: FM.fmtBytes(m.sizeBytes) }), m.triangles ? FM.el('span', { text: FM.fmtNum(m.triangles) + ' tam giác' }) : null));
@@ -37,6 +61,13 @@
     }
   };
   const fc = document.querySelector('footer .cols'); if (fc) fc.append(FM.el('div', {}, FM.el('a', { href: FM.reportUrl(), target: '_blank', rel: 'noopener', text: 'Báo lỗi / góp ý' })));
+  if (fc) {
+    const st = FM.el('div', { class: 'ft-stat' }); fc.parentNode.append(st);
+    if (isOwner()) st.textContent = 'Chế độ chủ web đang BẬT: lượt truy cập của bạn không được tính (thêm ?owner=0 vào link để tắt).';
+    FM.counts(['TOTAL']).then(([t]) => { if (t && t.unique) st.textContent = '👁 ' + t.unique.toLocaleString('vi-VN') + ' khách truy cập' + (isOwner() ? ' · ' + st.textContent : ''); });
+  }
+  const pg = location.pathname.split('/').pop() || 'index.html';
+  if (pg === 'index.html') FM.track('/', 'Trang chủ'); else if (pg === 'about.html') FM.track('/about', 'Giới thiệu');
   const page = location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('nav.main a').forEach(a => { if (a.getAttribute('href') === page || (page === 'model.html' && a.dataset.n === 'home')) a.classList.add('on'); });
 })();

@@ -66,7 +66,7 @@ Kết nối repo, **Build command:** `node scripts/generate-models.js`, **Output
 ## Viewer
 Xoay/zoom/pan bằng chuột và cảm ứng, nút Reset, Wireframe, Tự xoay, thanh tiến trình, thông báo lỗi nếu không tải được, giới hạn pixel ratio trên điện thoại, tạm dừng render khi tab ẩn hoặc viewer ra khỏi màn hình. Three.js r160 được đặt sẵn trong `assets/vendor/three` (không phụ thuộc CDN). Model nén Draco/KTX2/Meshopt chưa hỗ trợ: hãy xuất GLB không nén hoặc bổ sung decoder vào `model-page.js`.
 
-**Mở rộng OBJ:** thêm `OBJLoader` vào `assets/vendor/three/addons/loaders/`, thêm `obj` vào `FORMATS` trong `scripts/generate-models.js` và nhánh loader trong `model-page.js`.
+
 
 ## Giấy phép
 Mã nguồn: MIT. Model: theo `license` của từng model, mặc định **CC BY-NC 4.0** (phi thương mại, được chỉnh sửa/chia sẻ lại, phải ghi công). Model cộng đồng sau này phải do người đăng chọn giấy phép và xác nhận quyền chia sẻ; model không rõ nguồn gốc không được tự gắn giấy phép.
@@ -74,6 +74,33 @@ Mã nguồn: MIT. Model: theo `license` của từng model, mặc định **CC B
 ## Báo lỗi
 Nút **⚑ Báo lỗi model này** (trang model, kèm thông báo lỗi viewer) và liên kết **Báo lỗi / góp ý** ở footer mở trang tạo Issue của repo với nội dung chẩn đoán điền sẵn (model, trình duyệt, màn hình, GPU, thông báo lỗi). Không gửi gì tự động, không cần backend hay token; người báo xem lại rồi tự bấm Submit (cần tài khoản GitHub miễn phí). Đổi repo nhận báo lỗi bằng hằng số `REPO` ở đầu `assets/js/common.js`. Xem báo lỗi ở tab **Issues** của repo.
 Lưu ý: khi sửa JS/CSS, tăng số `?v=` trong các file `.html` để trình duyệt tải bản mới.
+
+## Thêm model bằng 1 lệnh (tự động)
+```bash
+node scripts/add-model.js duong/dan/ten-file.glb --name "Ancient Tree" --desc "Mô tả model" --category Nature
+git add -A && git commit -m "Add ancient-tree" && git push
+```
+Script tạo `models/<id>/`, tự **nén ZIP** nếu file > 8 MB (hoặc `--zip`), ghi `metadata.json` (tác giả mặc định "Free Model 3D", giấy phép mặc định CC-BY-NC-4.0, ngày hôm nay), rồi chạy kiểm tra. Tùy chọn: `--author --license --id --tags a,b --featured --preview anh.jpg --up z --extra file.mtl,tex.png --no-zip`. Thiếu `--name/--desc/--category` thì dừng, không tự bịa.
+**Preview tự động:** nếu không truyền `--preview`, khi bạn push, GitHub Actions tự chụp ảnh preview bằng chính viewer (Chromium headless) rồi commit lại vào repo (`[skip ci]`). Nhớ `git pull` trước lần push kế tiếp. (Trên Termux không chạy Chromium được nên việc này làm trên GitHub.)
+
+## Định dạng hỗ trợ
+| Định dạng | Ghi chú |
+|---|---|
+| GLB / glTF | Khuyến nghị. glTF rời cần `.bin`/texture (liệt kê trong `files` hoặc đóng ZIP) |
+| OBJ (+MTL, texture) | Nên đóng ZIP cùng `.mtl` và ảnh (`--extra`) |
+| STL | Mặc định coi là trục Z hướng lên (tự xoay); đổi bằng `"upAxis": "y"` |
+| PLY | Hỗ trợ màu đỉnh; mặc định Z-up |
+| FBX | **Thử nghiệm**: xem được nhưng chưa đọc được số tam giác/kích thước (hiện "—"); chưa được kiểm thử với file FBX thật |
+| ZIP | Chứa đúng 1 file model + file phụ `.mtl .bin .png .jpg .webp` (tên phẳng, không thư mục) |
+Số tam giác/đỉnh/kích thước được đọc trực tiếp từ file (GLB, glTF, OBJ, STL, PLY); thiếu thì hiển thị "—", không đoán.
+
+## Đếm lượt tải & khách truy cập (miễn phí)
+Dùng [GoatCounter](https://www.goatcounter.com): miễn phí cho dự án phi thương mại, không cookie, không cần thẻ.
+1. Đăng ký tại goatcounter.com, chọn mã (ví dụ `freemodel3d`) → web thống kê ở `https://freemodel3d.goatcounter.com`.
+2. Vào **Settings → tick "Allow adding visitor counts on your website"** (để web hiển thị số công khai) → Save.
+3. Mở `assets/js/config.js`, điền `goatcounter: 'freemodel3d'`, tăng số `?v=` trong các file `.html`, commit và push.
+4. **Không tính lượt của bạn:** trên mỗi trình duyệt/thiết bị của bạn, mở một lần `https://<web>/?owner=1` (lưu trong trình duyệt; tắt bằng `?owner=0`). Tab ẩn danh không lưu được nên sẽ bị tính. Web cũng bỏ qua localhost và người bật "Do Not Track".
+Web gửi: lượt xem trang chủ/About/mỗi model (`/m/<id>`) và sự kiện tải (`/dl/<id>`); hiển thị số lượt tải + lượt xem trên trang model và tổng khách ở footer. Số liệu chi tiết xem trên dashboard GoatCounter. Người dùng cài trình chặn quảng cáo/theo dõi có thể không được tính, nên số là gần đúng. Nếu chưa điền mã, mọi tính năng đếm tắt hoàn toàn.
 
 ## Model nặng: đóng gói ZIP (giữ nguyên 100% chất lượng)
 Để model chi tiết cao nhẹ hơn mà **không giảm mặt/chất lượng**, nén `model.glb` thành `model.zip` (deflate, không mất dữ liệu; thường nhỏ hơn 3–4 lần) và đặt `"model": "model.zip"`, `"format": ["GLB"]` trong metadata.

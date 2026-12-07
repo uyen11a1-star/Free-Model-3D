@@ -23,8 +23,14 @@
       "model": "models/ancient-oak/model.zip",
       "archive": true,
       "innerFile": "oak.glb",
+      "innerFiles": [
+        "oak.glb"
+      ],
+      "kind": "glb",
+      "upAxis": null,
       "uncompressedBytes": 28566748,
       "preview": "models/ancient-oak/preview.jpg",
+      "previewFile": "preview.jpg",
       "files": [],
       "sizeBytes": 10146129,
       "triangles": 631250,
@@ -62,8 +68,14 @@
       "model": "models/pirate-island/model.zip",
       "archive": true,
       "innerFile": "island.glb",
+      "innerFiles": [
+        "island.glb"
+      ],
+      "kind": "glb",
+      "upAxis": null,
       "uncompressedBytes": 34538448,
       "preview": "models/pirate-island/preview.jpg",
+      "previewFile": "preview.jpg",
       "files": [],
       "sizeBytes": 8832933,
       "triangles": 1064286,

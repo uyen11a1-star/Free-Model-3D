@@ -9,13 +9,13 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write     # để tự commit ảnh preview mới tạo
   pages: write
   id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -25,14 +25,36 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Kiểm tra model và tạo data/models.json
+      - name: Kiểm tra model và tạo data/models.json (cho phép thiếu preview)
+        run: node scripts/generate-models.js --allow-missing-preview
+      - name: Có model thiếu preview?
+        id: need
+        run: |
+          if node -e "process.exit(require('./data/models.json').models.some(m=>!m.preview)?0:1)"; then echo "yes=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Cài Chromium để tự chụp preview
+        if: steps.need.outputs.yes == '1'
+        run: |
+          npm i --no-save playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: Tự chụp preview cho model chưa có
+        if: steps.need.outputs.yes == '1'
+        run: node scripts/make-previews.js
+      - name: Lưu preview mới vào repo
+        if: steps.need.outputs.yes == '1' && github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add models/*/preview.*
+          git diff --cached --quiet || (git commit -m "chore: tự tạo preview [skip ci]" && git push)
+      - name: Kiểm tra lần cuối (nghiêm ngặt) và tạo models.json
         run: node scripts/generate-models.js
       - name: Chuẩn bị thư mục site
         run: |
           mkdir -p _site
-          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude 'scripts' --exclude 'README.md' ./ _site/
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude 'scripts' --exclude 'node_modules' --exclude 'package*.json' --exclude 'README.md' ./ _site/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
         with:
           path: _site
 
