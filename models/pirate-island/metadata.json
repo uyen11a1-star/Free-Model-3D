@@ -1,0 +1,14 @@
+{
+  "id": "pirate-island",
+  "name": "Pirate Island",
+  "description": "Đảo cướp biển hoạt hình quy mô lớn: thị trấn cảng, 4 tàu buồm, đảo đầu lâu, pháo đài, hải đăng, hang kho báu và rừng nhiệt đới. Giữ nguyên toàn bộ hình học, đóng gói ZIP không mất dữ liệu.",
+  "author": "Free Model 3D",
+  "category": "Environment",
+  "format": ["GLB"],
+  "model": "model.zip",
+  "preview": "preview.jpg",
+  "license": "CC-BY-NC-4.0",
+  "featured": true,
+  "date": "2026-12-07",
+  "tags": ["island", "pirate", "ship", "town", "cartoon"]
+}

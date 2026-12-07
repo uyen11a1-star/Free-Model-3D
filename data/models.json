@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "count": 2,
+  "models": [
+    {
+      "id": "ancient-oak",
+      "name": "Ancient Oak",
+      "description": "Cây sồi cổ thụ chi tiết cao: thân xù xì với rễ nổi, cành phân nhánh tự nhiên, tán lá dày. Giữ nguyên toàn bộ hình học, đóng gói ZIP không mất dữ liệu.",
+      "author": "Free Model 3D",
+      "category": "Nature",
+      "format": [
+        "GLB"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "featured": true,
+      "date": "2026-12-07",
+      "tags": [
+        "tree",
+        "oak",
+        "realistic"
+      ],
+      "modelFile": "model.zip",
+      "model": "models/ancient-oak/model.zip",
+      "archive": true,
+      "innerFile": "oak.glb",
+      "uncompressedBytes": 28566748,
+      "preview": "models/ancient-oak/preview.jpg",
+      "files": [],
+      "sizeBytes": 10146129,
+      "triangles": 631250,
+      "vertices": 749663,
+      "dimensions": [
+        40,
+        34.2464,
+        40
+      ],
+      "meshes": 1,
+      "materials": 1,
+      "animations": 0,
+      "source": null
+    },
+    {
+      "id": "pirate-island",
+      "name": "Pirate Island",
+      "description": "Đảo cướp biển hoạt hình quy mô lớn: thị trấn cảng, 4 tàu buồm, đảo đầu lâu, pháo đài, hải đăng, hang kho báu và rừng nhiệt đới. Giữ nguyên toàn bộ hình học, đóng gói ZIP không mất dữ liệu.",
+      "author": "Free Model 3D",
+      "category": "Environment",
+      "format": [
+        "GLB"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "featured": true,
+      "date": "2026-12-07",
+      "tags": [
+        "island",
+        "pirate",
+        "ship",
+        "town",
+        "cartoon"
+      ],
+      "modelFile": "model.zip",
+      "model": "models/pirate-island/model.zip",
+      "archive": true,
+      "innerFile": "island.glb",
+      "uncompressedBytes": 34538448,
+      "preview": "models/pirate-island/preview.jpg",
+      "files": [],
+      "sizeBytes": 8832933,
+      "triangles": 1064286,
+      "vertices": 776796,
+      "dimensions": [
+        252,
+        115.77,
+        252
+      ],
+      "meshes": 1,
+      "materials": 16,
+      "animations": 0,
+      "source": null
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+# Free Model 3D
+
+Thư viện chia sẻ mô hình 3D miễn phí: HTML/CSS/JS thuần + Three.js, dữ liệu là JSON, triển khai miễn phí bằng GitHub Pages (không cần thẻ ngân hàng). Cấu trúc dùng đường dẫn tương đối nên chuyển sang Cloudflare Pages không cần sửa code.
+
+## Cách hoạt động
+```
+models/<model-id>/{model.glb, preview.jpg, metadata.json}
+        │  node scripts/generate-models.js  (chạy tự động trong GitHub Actions)
+        ▼
+data/models.json  ──►  index.html (danh sách, tìm kiếm, lọc)
+                  └──►  model.html?id=<model-id>  (một template dùng chung + viewer Three.js)
+```
+Không có HTML riêng cho từng model. Three.js chỉ được nạp ở `model.html`, và file GLB chỉ tải khi người dùng bấm **Xem 3D**.
+
+## Chạy thử trên máy
+Cần Node.js 18+ (chỉ để chạy script, không cần `npm install`).
+```bash
+node scripts/generate-models.js     # kiểm tra + tạo data/models.json
+npx serve .                         # hoặc: python3 -m http.server 8000
+```
+Mở http://localhost:8000 (mở trực tiếp file:// sẽ không tải được JSON/module).
+Trên Termux/điện thoại: `pkg install nodejs` rồi chạy hai lệnh trên.
+
+## Thêm model mới (không sửa HTML)
+1. Tạo thư mục `models/<model-id>/` (id: chữ thường, số, dấu `-`; trùng tên thư mục).
+2. Bỏ vào đó `model.glb`, `preview.jpg` (khuyến nghị 640×480, <600 KB) và `metadata.json`:
+```json
+{
+  "id": "ancient-tree",
+  "name": "Ancient Tree",
+  "description": "A detailed ancient tree model.",
+  "author": "Free Model 3D",
+  "category": "Nature",
+  "format": ["GLB"],
+  "model": "model.glb",
+  "preview": "preview.jpg",
+  "license": "CC-BY-NC-4.0",
+  "featured": false,
+  "date": "2026-12-07",
+  "tags": ["tree"]
+}
+```
+Bắt buộc: `id, name, description, author, category, format, model, preview, license`. Tùy chọn: `featured, date (YYYY-MM-DD, dùng để sắp "Latest"), tags, source, files` (file phụ cho glTF rời: `.bin`, texture).
+3. `git add . && git commit -m "Add ancient-tree" && git push`. GitHub Actions tự kiểm tra, tạo `models.json` và triển khai.
+
+Script **không bịa dữ liệu**: thiếu trường nào sẽ báo đích danh, ví dụ
+`✖ [ancient-tree] thiếu trường bắt buộc trong metadata.json: license, author` rồi bỏ model đó (workflow báo đỏ). Số tam giác, số đỉnh, kích thước và dung lượng được **đọc trực tiếp từ file GLB**, không nhập tay.
+
+## Triển khai GitHub Pages
+1. Tạo repo trên GitHub, push toàn bộ thư mục này lên nhánh `main`.
+2. **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. Workflow `.github/workflows/deploy.yml` chạy khi có thay đổi ở `models/`, `scripts/`, `assets/`, `*.html`. Trên Pull Request chỉ kiểm tra, không deploy.
+Trang sẽ ở `https://<user>.github.io/<repo>/` (mọi đường dẫn đều tương đối nên chạy được ở thư mục con).
+
+## Cloudflare Pages (sau này)
+Kết nối repo, **Build command:** `node scripts/generate-models.js`, **Output directory:** `/` (thư mục gốc). Không cần đổi mã.
+
+## Bảo mật và giới hạn
+- `model` và `preview` chỉ là **tên file trong chính thư mục model**; có `/`, `\`, `..`, symlink hoặc file không tồn tại đều bị từ chối. Không thể trỏ tới đường dẫn tùy ý hoặc URL ngoài.
+- Kiểm tra phần mở rộng (glb/gltf/zip; preview jpg/png/webp), header GLB và JSON; file model không bao giờ được thực thi.
+- Giới hạn: lỗi nếu model > 90 MB (GitHub chặn 100 MB); cảnh báo nếu > 25 MB hoặc preview > 600 KB.
+- Dữ liệu metadata luôn được hiển thị bằng `textContent`, không dùng `innerHTML` (chống XSS). Không có token/API key nào trong frontend.
+- Website không nén hoặc sửa model của bạn.
+- Chưa có upload công khai (chỉ quản trị viên thêm qua repo).
+
+## Viewer
+Xoay/zoom/pan bằng chuột và cảm ứng, nút Reset, Wireframe, Tự xoay, thanh tiến trình, thông báo lỗi nếu không tải được, giới hạn pixel ratio trên điện thoại, tạm dừng render khi tab ẩn hoặc viewer ra khỏi màn hình. Three.js r160 được đặt sẵn trong `assets/vendor/three` (không phụ thuộc CDN). Model nén Draco/KTX2/Meshopt chưa hỗ trợ: hãy xuất GLB không nén hoặc bổ sung decoder vào `model-page.js`.
+
+**Mở rộng OBJ:** thêm `OBJLoader` vào `assets/vendor/three/addons/loaders/`, thêm `obj` vào `FORMATS` trong `scripts/generate-models.js` và nhánh loader trong `model-page.js`.
+
+## Giấy phép
+Mã nguồn: MIT. Model: theo `license` của từng model, mặc định **CC BY-NC 4.0** (phi thương mại, được chỉnh sửa/chia sẻ lại, phải ghi công). Model cộng đồng sau này phải do người đăng chọn giấy phép và xác nhận quyền chia sẻ; model không rõ nguồn gốc không được tự gắn giấy phép.
+
+## Model nặng: đóng gói ZIP (giữ nguyên 100% chất lượng)
+Để model chi tiết cao nhẹ hơn mà **không giảm mặt/chất lượng**, nén `model.glb` thành `model.zip` (deflate, không mất dữ liệu; thường nhỏ hơn 3–4 lần) và đặt `"model": "model.zip"`, `"format": ["GLB"]` trong metadata.
+- ZIP phải chứa **đúng 1 file `.glb`** ở thư mục gốc (không thư mục con, tên chỉ gồm chữ, số, `.`, `_`, `-`).
+- Nút Download tải về ZIP; viewer tự tải ZIP và giải nén ngay trong trình duyệt (dùng fflate, đặt sẵn trong `assets/vendor/fflate`).
+- Script đọc GLB bên trong để lấy số tam giác/kích thước thật; chặn zip-bomb (giới hạn 300 MB sau giải nén).
+- `zip -9 model.zip model.glb` rồi xóa `model.glb` khỏi thư mục model.
+
+## Model mẫu
+`models/ancient-oak` (631 nghìn tam giác) và `models/pirate-island` (1,06 triệu tam giác) do dự án tự tạo, đều dạng ZIP, dùng làm ví dụ. Model rất nặng có thể chậm trên máy yếu; luôn tải được file về.
