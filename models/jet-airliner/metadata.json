@@ -1,0 +1,20 @@
+{
+  "id": "jet-airliner",
+  "name": "Jet Airliner",
+  "description": "Máy bay chở khách phản lực hai động cơ, thiết kế gốc (không logo, không hãng). Có thân với hàng cửa sổ, cửa ra vào, buồng lái, cánh xuôi sau với cánh nhỏ đầu cánh, đuôi đứng và đuôi ngang, hai động cơ có cánh quạt, càng đáp và đèn hiệu. Khoảng 121 nghìn tam giác.",
+  "author": "Free Model 3D",
+  "category": "Vehicles",
+  "format": [
+    "GLB"
+  ],
+  "model": "model.glb",
+  "preview": "preview.jpg",
+  "license": "CC-BY-NC-4.0",
+  "featured": true,
+  "date": "2026-12-08",
+  "tags": [
+    "airplane",
+    "jet",
+    "aircraft"
+  ]
+}

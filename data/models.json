@@ -1,7 +1,48 @@
 {
   "version": 1,
-  "count": 4,
+  "count": 6,
   "models": [
+    {
+      "id": "adult-man",
+      "name": "Adult Man",
+      "description": "Nhân vật nam trưởng thành cách điệu bán thực: cơ thể tạo hình liền mạch, áo thun, quần jeans, giày thể thao, đồng hồ, tóc ngắn có sợi, khuôn mặt có mắt/mũi/môi/tai và bàn tay có từng ngón. Khoảng 285 nghìn tam giác, cao khoảng 1,8 m.",
+      "author": "Free Model 3D",
+      "category": "Characters",
+      "format": [
+        "GLB"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "featured": false,
+      "date": "2026-12-08",
+      "tags": [
+        "human",
+        "man",
+        "character"
+      ],
+      "modelFile": "model.glb",
+      "model": "models/adult-man/model.glb",
+      "archive": false,
+      "innerFile": null,
+      "innerFiles": null,
+      "kind": "glb",
+      "upAxis": null,
+      "uncompressedBytes": null,
+      "preview": "models/adult-man/preview.jpg",
+      "previewFile": "preview.jpg",
+      "files": [],
+      "sizeBytes": 6909828,
+      "triangles": 285006,
+      "vertices": 144929,
+      "dimensions": [
+        0.3745,
+        1.8209,
+        0.6774
+      ],
+      "meshes": 1,
+      "materials": 14,
+      "animations": 0,
+      "source": null
+    },
     {
       "id": "city-bicycle",
       "name": "City Bicycle",
@@ -40,6 +81,47 @@
       ],
       "meshes": 1,
       "materials": 11,
+      "animations": 0,
+      "source": null
+    },
+    {
+      "id": "jet-airliner",
+      "name": "Jet Airliner",
+      "description": "Máy bay chở khách phản lực hai động cơ, thiết kế gốc (không logo, không hãng). Có thân với hàng cửa sổ, cửa ra vào, buồng lái, cánh xuôi sau với cánh nhỏ đầu cánh, đuôi đứng và đuôi ngang, hai động cơ có cánh quạt, càng đáp và đèn hiệu. Khoảng 121 nghìn tam giác.",
+      "author": "Free Model 3D",
+      "category": "Vehicles",
+      "format": [
+        "GLB"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "featured": true,
+      "date": "2026-12-08",
+      "tags": [
+        "airplane",
+        "jet",
+        "aircraft"
+      ],
+      "modelFile": "model.glb",
+      "model": "models/jet-airliner/model.glb",
+      "archive": false,
+      "innerFile": null,
+      "innerFiles": null,
+      "kind": "glb",
+      "upAxis": null,
+      "uncompressedBytes": null,
+      "preview": "models/jet-airliner/preview.jpg",
+      "previewFile": "preview.jpg",
+      "files": [],
+      "sizeBytes": 3141836,
+      "triangles": 121262,
+      "vertices": 69726,
+      "dimensions": [
+        4.07,
+        1.394,
+        3.4114
+      ],
+      "meshes": 1,
+      "materials": 16,
       "animations": 0,
       "source": null
     },
