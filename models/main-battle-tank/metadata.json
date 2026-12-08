@@ -1,0 +1,20 @@
+{
+  "id": "main-battle-tank",
+  "name": "Main Battle Tank",
+  "description": "Xe tăng chiến đấu chủ lực thiết kế chung (không theo mẫu xe thật nào): thân xe vát, tháp pháo có giáp phản ứng, nòng pháo có bộ hút khói, nắp chỉ huy và nắp trưởng pháo, hộp ngắm, đèn pha, ăng-ten, 14 bánh xe tải, bánh dẫn động và bánh dẫn hướng, xích gồm từng mắt riêng, váy giáp hai bên, sơn ngụy trang. Khoảng 60 nghìn tam giác.",
+  "author": "Free Model 3D",
+  "category": "Vehicles",
+  "format": [
+    "GLB"
+  ],
+  "model": "model.glb",
+  "preview": "preview.jpg",
+  "license": "CC-BY-NC-4.0",
+  "featured": false,
+  "date": "2026-12-09",
+  "tags": [
+    "tank",
+    "military",
+    "vehicle"
+  ]
+}

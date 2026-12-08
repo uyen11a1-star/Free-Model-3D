@@ -1,7 +1,48 @@
 {
   "version": 1,
-  "count": 6,
+  "count": 8,
   "models": [
+    {
+      "id": "main-battle-tank",
+      "name": "Main Battle Tank",
+      "description": "Xe tăng chiến đấu chủ lực thiết kế chung (không theo mẫu xe thật nào): thân xe vát, tháp pháo có giáp phản ứng, nòng pháo có bộ hút khói, nắp chỉ huy và nắp trưởng pháo, hộp ngắm, đèn pha, ăng-ten, 14 bánh xe tải, bánh dẫn động và bánh dẫn hướng, xích gồm từng mắt riêng, váy giáp hai bên, sơn ngụy trang. Khoảng 60 nghìn tam giác.",
+      "author": "Free Model 3D",
+      "category": "Vehicles",
+      "format": [
+        "GLB"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "featured": false,
+      "date": "2026-12-09",
+      "tags": [
+        "tank",
+        "military",
+        "vehicle"
+      ],
+      "modelFile": "model.glb",
+      "model": "models/main-battle-tank/model.glb",
+      "archive": false,
+      "innerFile": null,
+      "innerFiles": null,
+      "kind": "glb",
+      "upAxis": null,
+      "uncompressedBytes": null,
+      "preview": "models/main-battle-tank/preview.jpg",
+      "previewFile": "preview.jpg",
+      "files": [],
+      "sizeBytes": 2931536,
+      "triangles": 57908,
+      "vertices": 92784,
+      "dimensions": [
+        5.32,
+        1.78,
+        5
+      ],
+      "meshes": 1,
+      "materials": 12,
+      "animations": 0,
+      "source": null
+    },
     {
       "id": "city-bicycle",
       "name": "City Bicycle",
@@ -123,6 +164,48 @@
       ],
       "meshes": 1,
       "materials": 16,
+      "animations": 0,
+      "source": null
+    },
+    {
+      "id": "statue-of-liberty",
+      "name": "Statue of Liberty",
+      "description": "Tượng Nữ thần Tự do (New York), tỉ lệ 1 đơn vị = 10 m: tượng đồng xanh với áo choàng nếp xoắn, tay phải giơ đuốc, vương miện 7 tia, bảng đá và xiềng đứt dưới chân. Bệ đá xây từng lớp có hàng cửa sổ và lan can, đế pháo đài hình sao với cầu thang trắng phía trước, trên đảo cỏ giữa nước. Khoảng 255 nghìn tam giác.",
+      "author": "Free Model 3D",
+      "category": "Landmarks",
+      "format": [
+        "GLB"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "featured": false,
+      "date": "2026-12-08",
+      "tags": [
+        "liberty",
+        "statue",
+        "landmark",
+        "new york"
+      ],
+      "modelFile": "model.glb",
+      "model": "models/statue-of-liberty/model.glb",
+      "archive": false,
+      "innerFile": null,
+      "innerFiles": null,
+      "kind": "glb",
+      "upAxis": null,
+      "uncompressedBytes": null,
+      "preview": "models/statue-of-liberty/preview.jpg",
+      "previewFile": "preview.jpg",
+      "files": [],
+      "sizeBytes": 6584296,
+      "triangles": 255700,
+      "vertices": 146186,
+      "dimensions": [
+        8.4,
+        9.63,
+        8.4
+      ],
+      "meshes": 1,
+      "materials": 9,
       "animations": 0,
       "source": null
     },
