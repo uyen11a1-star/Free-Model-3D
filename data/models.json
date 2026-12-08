@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 8,
+  "count": 9,
   "models": [
     {
       "id": "main-battle-tank",
@@ -40,6 +40,47 @@
       ],
       "meshes": 1,
       "materials": 12,
+      "animations": 0,
+      "source": null
+    },
+    {
+      "id": "submarine",
+      "name": "Submarine",
+      "description": "Tàu ngầm thiết kế chung nổi trên mặt nước: thân hình giọt nước phủ lớp gạch tiêu âm hai tông, đường nước đỏ, buồng lái có mặt phẳng lặn và 4 kính tiềm vọng, đuôi hình chữ thập, chân vịt 7 cánh, mặt nước trong suốt nhìn thấy thân dưới. Khoảng 80 nghìn tam giác.",
+      "author": "Free Model 3D",
+      "category": "Vehicles",
+      "format": [
+        "GLB"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "featured": false,
+      "date": "2026-12-09",
+      "tags": [
+        "submarine",
+        "ship",
+        "navy"
+      ],
+      "modelFile": "model.glb",
+      "model": "models/submarine/model.glb",
+      "archive": false,
+      "innerFile": null,
+      "innerFiles": null,
+      "kind": "glb",
+      "upAxis": null,
+      "uncompressedBytes": null,
+      "preview": "models/submarine/preview.jpg",
+      "previewFile": "preview.jpg",
+      "files": [],
+      "sizeBytes": 2293608,
+      "triangles": 79912,
+      "vertices": 55236,
+      "dimensions": [
+        7.4,
+        1.7614,
+        2.6
+      ],
+      "meshes": 1,
+      "materials": 11,
       "animations": 0,
       "source": null
     },
