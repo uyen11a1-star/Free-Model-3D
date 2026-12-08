@@ -94,13 +94,15 @@ else {
       renderer.setPixelRatio(Math.min(devicePixelRatio || 1, low ? 1.5 : 2));
       renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
       const scene = new THREE.Scene(); const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 5000);
-      scene.add(new THREE.HemisphereLight(0xffffff, 0x2a2a35, 1.1)); const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(3, 6, 4); scene.add(sun);
+      try { const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js'); const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose(); } catch (e) { console.warn('env map', e); }   // ánh sáng môi trường: kim loại/sơn bóng trông đúng
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x2a2a35, 0.5)); const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(3, 6, 4); scene.add(sun);
       const obj = await loadObject(THREE, bar, msg); scene.add(obj);
-      obj.updateMatrixWorld(true); const box = new THREE.Box3().setFromObject(obj), size = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3()), R = Math.max(size.length() / 2, 1e-3);
+      obj.updateMatrixWorld(true); const box = new THREE.Box3().setFromObject(obj), size = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3()), R = Math.max(size.length() / 2, size.y * 0.8, 1e-3);
       obj.updateMatrixWorld(true); obj.position.sub(ctr); // đưa tâm model về gốc
       const mats = []; obj.traverse(o => { if (o.isMesh) { mats.push(o.material); } });
       const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true; controls.screenSpacePanning = true;
-      const home = () => { camera.position.set(R * 1.1, R * 0.75, R * 1.5).multiplyScalar(1.15); controls.target.set(0, 0, 0); camera.near = R / 200; camera.far = R * 60; camera.updateProjectionMatrix(); controls.minDistance = R * 0.2; controls.maxDistance = R * 8; controls.update(); };
+      const az = (+new URLSearchParams(location.search).get('az') || 0) * Math.PI / 180, el_ = (+new URLSearchParams(location.search).get('el') || 0);
+      const home = () => { camera.position.set(R * 1.1, R * 0.75 + R * el_ / 100, R * 1.5).applyAxisAngle(new THREE.Vector3(0, 1, 0), az).multiplyScalar(1.15); controls.target.set(0, 0, 0); camera.near = R / 200; camera.far = R * 60; camera.updateProjectionMatrix(); controls.minDistance = R * 0.2; controls.maxDistance = R * 8; controls.update(); };
       home();
       stage.replaceChildren(renderer.domElement); stage.append(tools);
       renderer.domElement.setAttribute('aria-label', '3D viewer ' + m.name);

@@ -3,47 +3,6 @@
   "count": 6,
   "models": [
     {
-      "id": "adult-man",
-      "name": "Adult Man",
-      "description": "Nhân vật nam trưởng thành cách điệu bán thực: cơ thể tạo hình liền mạch, áo thun, quần jeans, giày thể thao, đồng hồ, tóc ngắn có sợi, khuôn mặt có mắt/mũi/môi/tai và bàn tay có từng ngón. Khoảng 285 nghìn tam giác, cao khoảng 1,8 m.",
-      "author": "Free Model 3D",
-      "category": "Characters",
-      "format": [
-        "GLB"
-      ],
-      "license": "CC-BY-NC-4.0",
-      "featured": false,
-      "date": "2026-12-08",
-      "tags": [
-        "human",
-        "man",
-        "character"
-      ],
-      "modelFile": "model.glb",
-      "model": "models/adult-man/model.glb",
-      "archive": false,
-      "innerFile": null,
-      "innerFiles": null,
-      "kind": "glb",
-      "upAxis": null,
-      "uncompressedBytes": null,
-      "preview": "models/adult-man/preview.jpg",
-      "previewFile": "preview.jpg",
-      "files": [],
-      "sizeBytes": 6909828,
-      "triangles": 285006,
-      "vertices": 144929,
-      "dimensions": [
-        0.3745,
-        1.8209,
-        0.6774
-      ],
-      "meshes": 1,
-      "materials": 14,
-      "animations": 0,
-      "source": null
-    },
-    {
       "id": "city-bicycle",
       "name": "City Bicycle",
       "description": "Xe đạp đường phố thiết kế gốc: khung xanh ngọc, ghi-đông cong (drop bar), bánh 36 nan căm, bộ đề, xích từng mắt, líp 8 tầng, bàn đạp, yên, đèn trước/sau, chuông và bình nước.",
@@ -81,6 +40,48 @@
       ],
       "meshes": 1,
       "materials": 11,
+      "animations": 0,
+      "source": null
+    },
+    {
+      "id": "eiffel-tower",
+      "name": "Eiffel Tower",
+      "description": "Tháp Eiffel (Paris) dựng từ hơn 6.000 thanh dầm sắt riêng lẻ: 4 chân cong, vòm bên dưới, 3 tầng sàn có lan can và đèn, nhà hàng tầng 1, buồng đỉnh và cột ăng-ten, đặt trên bệ đá và bãi cỏ. Khoảng 100 nghìn tam giác, tỉ lệ 1 đơn vị = 100 m.",
+      "author": "Free Model 3D",
+      "category": "Landmarks",
+      "format": [
+        "GLB"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "featured": true,
+      "date": "2026-12-08",
+      "tags": [
+        "eiffel",
+        "paris",
+        "landmark",
+        "tower"
+      ],
+      "modelFile": "model.glb",
+      "model": "models/eiffel-tower/model.glb",
+      "archive": false,
+      "innerFile": null,
+      "innerFiles": null,
+      "kind": "glb",
+      "upAxis": null,
+      "uncompressedBytes": null,
+      "preview": "models/eiffel-tower/preview.jpg",
+      "previewFile": "preview.jpg",
+      "files": [],
+      "sizeBytes": 7185952,
+      "triangles": 101860,
+      "vertices": 248202,
+      "dimensions": [
+        2.6,
+        3.1275,
+        2.6
+      ],
+      "meshes": 1,
+      "materials": 8,
       "animations": 0,
       "source": null
     },
