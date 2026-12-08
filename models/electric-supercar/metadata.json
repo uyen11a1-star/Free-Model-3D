@@ -1,0 +1,20 @@
+{
+  "id": "electric-supercar",
+  "name": "Electric Supercar",
+  "description": "Siêu xe điện thiết kế gốc (không logo, không phải sản phẩm của hãng nào): ~200 nghìn tam giác, nội thất đầy đủ (ghế, bảng điều khiển, vô-lăng, màn hình), bánh xe chi tiết với đĩa phanh khoan lỗ, đèn LED, lưới tổ ong, cánh gió và khuếch tán.",
+  "author": "Free Model 3D",
+  "category": "Vehicles",
+  "format": [
+    "GLB"
+  ],
+  "model": "model.glb",
+  "preview": "preview.jpg",
+  "license": "CC-BY-NC-4.0",
+  "featured": true,
+  "date": "2026-12-07",
+  "tags": [
+    "car",
+    "electric",
+    "supercar"
+  ]
+}
