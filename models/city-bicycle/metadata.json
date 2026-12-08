@@ -1,0 +1,20 @@
+{
+  "id": "city-bicycle",
+  "name": "City Bicycle",
+  "description": "Xe đạp đường phố thiết kế gốc: khung xanh ngọc, ghi-đông cong (drop bar), bánh 36 nan căm, bộ đề, xích từng mắt, líp 8 tầng, bàn đạp, yên, đèn trước/sau, chuông và bình nước.",
+  "author": "Free Model 3D",
+  "category": "Vehicles",
+  "format": [
+    "GLB"
+  ],
+  "model": "model.glb",
+  "preview": "preview.jpg",
+  "license": "CC-BY-NC-4.0",
+  "featured": false,
+  "date": "2026-12-08",
+  "tags": [
+    "bicycle",
+    "bike",
+    "vehicle"
+  ]
+}

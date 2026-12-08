@@ -1,7 +1,48 @@
 {
   "version": 1,
-  "count": 3,
+  "count": 4,
   "models": [
+    {
+      "id": "city-bicycle",
+      "name": "City Bicycle",
+      "description": "Xe đạp đường phố thiết kế gốc: khung xanh ngọc, ghi-đông cong (drop bar), bánh 36 nan căm, bộ đề, xích từng mắt, líp 8 tầng, bàn đạp, yên, đèn trước/sau, chuông và bình nước.",
+      "author": "Free Model 3D",
+      "category": "Vehicles",
+      "format": [
+        "GLB"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "featured": false,
+      "date": "2026-12-08",
+      "tags": [
+        "bicycle",
+        "bike",
+        "vehicle"
+      ],
+      "modelFile": "model.glb",
+      "model": "models/city-bicycle/model.glb",
+      "archive": false,
+      "innerFile": null,
+      "innerFiles": null,
+      "kind": "glb",
+      "upAxis": null,
+      "uncompressedBytes": null,
+      "preview": "models/city-bicycle/preview.jpg",
+      "previewFile": "preview.jpg",
+      "files": [],
+      "sizeBytes": 1422408,
+      "triangles": 41200,
+      "vertices": 38280,
+      "dimensions": [
+        1.684,
+        0.9865,
+        0.53
+      ],
+      "meshes": 1,
+      "materials": 11,
+      "animations": 0,
+      "source": null
+    },
     {
       "id": "ancient-oak",
       "name": "Ancient Oak",
