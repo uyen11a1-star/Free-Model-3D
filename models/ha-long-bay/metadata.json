@@ -1,0 +1,25 @@
+{
+  "id": "ha-long-bay",
+  "name": "Vịnh Hạ Long",
+  "description": "Diorama vịnh Hạ Long: các đảo đá vôi dựng đứng phủ cây xanh, nước biển ngọc bích và những chiếc thuyền buồm truyền thống.",
+  "author": "Free Model 3D",
+  "category": "Environment",
+  "format": [
+    "GLB"
+  ],
+  "model": "model.glb",
+  "preview": "preview.jpg",
+  "license": "CC-BY-NC-4.0",
+  "featured": false,
+  "date": "2026-12-09",
+  "tags": [
+    "halong",
+    "bay",
+    "vietnam",
+    "karst",
+    "sea",
+    "boat",
+    "environment",
+    "diorama"
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 10,
+  "count": 11,
   "models": [
     {
       "id": "main-battle-tank",
@@ -125,6 +125,52 @@
       ],
       "meshes": 1,
       "materials": 11,
+      "animations": 0,
+      "source": null
+    },
+    {
+      "id": "ha-long-bay",
+      "name": "Vịnh Hạ Long",
+      "description": "Diorama vịnh Hạ Long: các đảo đá vôi dựng đứng phủ cây xanh, nước biển ngọc bích và những chiếc thuyền buồm truyền thống.",
+      "author": "Free Model 3D",
+      "category": "Environment",
+      "format": [
+        "GLB"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "featured": false,
+      "date": "2026-12-09",
+      "tags": [
+        "halong",
+        "bay",
+        "vietnam",
+        "karst",
+        "sea",
+        "boat",
+        "environment",
+        "diorama"
+      ],
+      "modelFile": "model.glb",
+      "model": "models/ha-long-bay/model.glb",
+      "archive": false,
+      "innerFile": null,
+      "innerFiles": null,
+      "kind": "glb",
+      "upAxis": null,
+      "uncompressedBytes": null,
+      "preview": "models/ha-long-bay/preview.jpg",
+      "previewFile": "preview.jpg",
+      "files": [],
+      "sizeBytes": 14348636,
+      "triangles": 471796,
+      "vertices": 361270,
+      "dimensions": [
+        8,
+        2.6336,
+        8
+      ],
+      "meshes": 1,
+      "materials": 21,
       "animations": 0,
       "source": null
     },
