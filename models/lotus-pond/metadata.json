@@ -1,0 +1,23 @@
+{
+  "id": "lotus-pond",
+  "name": "Hồ sen",
+  "description": "Hồ sen yên tĩnh: hoa sen hồng và trắng đang nở, nụ sen, lá sen, bờ hồ cỏ cây.",
+  "author": "Free Model 3D",
+  "category": "Nature",
+  "format": [
+    "GLB"
+  ],
+  "model": "model.glb",
+  "preview": "preview.jpg",
+  "license": "CC-BY-NC-4.0",
+  "featured": false,
+  "date": "2026-12-09",
+  "tags": [
+    "lotus",
+    "pond",
+    "flower",
+    "nature",
+    "water",
+    "vietnam"
+  ]
+}

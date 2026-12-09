@@ -1,7 +1,51 @@
 {
   "version": 1,
-  "count": 13,
+  "count": 14,
   "models": [
+    {
+      "id": "lotus-pond",
+      "name": "Hồ sen",
+      "description": "Hồ sen yên tĩnh: hoa sen hồng và trắng đang nở, nụ sen, lá sen, bờ hồ cỏ cây.",
+      "author": "Free Model 3D",
+      "category": "Nature",
+      "format": [
+        "GLB"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "featured": false,
+      "date": "2026-12-09",
+      "tags": [
+        "lotus",
+        "pond",
+        "flower",
+        "nature",
+        "water",
+        "vietnam"
+      ],
+      "modelFile": "model.glb",
+      "model": "models/lotus-pond/model.glb",
+      "archive": false,
+      "innerFile": null,
+      "innerFiles": null,
+      "kind": "glb",
+      "upAxis": null,
+      "uncompressedBytes": null,
+      "preview": "models/lotus-pond/preview.jpg",
+      "previewFile": "preview.jpg",
+      "files": [],
+      "sizeBytes": 24284612,
+      "triangles": 572255,
+      "vertices": 723828,
+      "dimensions": [
+        8.101,
+        2.4928,
+        7.6955
+      ],
+      "meshes": 1,
+      "materials": 56,
+      "animations": 0,
+      "source": null
+    },
     {
       "id": "pyramids-of-giza",
       "name": "Kim tự tháp Giza",
