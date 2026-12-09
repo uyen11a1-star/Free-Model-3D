@@ -1,0 +1,25 @@
+{
+  "id": "pyramids-of-giza",
+  "name": "Kim tự tháp Giza",
+  "description": "Diorama cao nguyên Giza: ba kim tự tháp xây bằng từng khối đá, tượng Nhân sư, đền phụ, ốc đảo cọ và đoàn lạc đà giữa sa mạc.",
+  "author": "Free Model 3D",
+  "category": "Environment",
+  "format": [
+    "GLB"
+  ],
+  "model": "model.glb",
+  "preview": "preview.jpg",
+  "license": "CC-BY-NC-4.0",
+  "featured": false,
+  "date": "2026-12-09",
+  "tags": [
+    "egypt",
+    "pyramid",
+    "giza",
+    "sphinx",
+    "desert",
+    "camel",
+    "landmark",
+    "environment"
+  ]
+}
