@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 12,
+  "count": 13,
   "models": [
     {
       "id": "pyramids-of-giza",
@@ -171,6 +171,51 @@
       ],
       "meshes": 1,
       "materials": 11,
+      "animations": 0,
+      "source": null
+    },
+    {
+      "id": "forest-waterfall",
+      "name": "Thác nước trong rừng",
+      "description": "Diorama thác nước giữa rừng: vách đá phân lớp, dòng suối đổ xuống hồ, đá tảng, thân cây đổ, dương xỉ, hoa dại và rừng thông.",
+      "author": "Free Model 3D",
+      "category": "Nature",
+      "format": [
+        "GLB"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "featured": false,
+      "date": "2026-12-09",
+      "tags": [
+        "waterfall",
+        "forest",
+        "nature",
+        "river",
+        "rocks",
+        "fern",
+        "diorama"
+      ],
+      "modelFile": "model.glb",
+      "model": "models/forest-waterfall/model.glb",
+      "archive": false,
+      "innerFile": null,
+      "innerFiles": null,
+      "kind": "glb",
+      "upAxis": null,
+      "uncompressedBytes": null,
+      "preview": "models/forest-waterfall/preview.jpg",
+      "previewFile": "preview.jpg",
+      "files": [],
+      "sizeBytes": 20583728,
+      "triangles": 629397,
+      "vertices": 542069,
+      "dimensions": [
+        8.0362,
+        3.6367,
+        8.0313
+      ],
+      "meshes": 1,
+      "materials": 27,
       "animations": 0,
       "source": null
     },

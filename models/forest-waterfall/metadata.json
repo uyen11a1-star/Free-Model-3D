@@ -1,0 +1,24 @@
+{
+  "id": "forest-waterfall",
+  "name": "Thác nước trong rừng",
+  "description": "Diorama thác nước giữa rừng: vách đá phân lớp, dòng suối đổ xuống hồ, đá tảng, thân cây đổ, dương xỉ, hoa dại và rừng thông.",
+  "author": "Free Model 3D",
+  "category": "Nature",
+  "format": [
+    "GLB"
+  ],
+  "model": "model.glb",
+  "preview": "preview.jpg",
+  "license": "CC-BY-NC-4.0",
+  "featured": false,
+  "date": "2026-12-09",
+  "tags": [
+    "waterfall",
+    "forest",
+    "nature",
+    "river",
+    "rocks",
+    "fern",
+    "diorama"
+  ]
+}

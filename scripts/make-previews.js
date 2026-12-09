@@ -16,7 +16,7 @@ const srv = http.createServer((req, res) => { const u = decodeURIComponent(req.u
   for (const m of todo) {
     const p = await b.newPage({ viewport: { width: 700, height: 520 } });
     try {
-      await p.goto(`http://127.0.0.1:${port}/model.html?id=${encodeURIComponent(m.id)}&autoload&capture`);
+      await p.goto(`http://127.0.0.1:${port}/model.html?id=${encodeURIComponent(m.id)}&autoload&capture${process.env.PV||""}`);
       await p.waitForFunction('window.__viewerReady || window.__lastError', null, { timeout: 180000 });
       if (await p.evaluate('window.__lastError')) throw new Error(await p.evaluate('window.__lastError'));
       await p.waitForTimeout(1200);
