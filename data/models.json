@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 14,
+  "count": 15,
   "models": [
     {
       "id": "lotus-pond",
@@ -260,6 +260,50 @@
       ],
       "meshes": 1,
       "materials": 27,
+      "animations": 0,
+      "source": null
+    },
+    {
+      "id": "spiral-galaxy",
+      "name": "Thiên hà xoắn ốc",
+      "description": "Thiên hà xoắn ốc có thanh ở lõi: hơn 100.000 ngôi sao, hai tay xoắn xanh với các vùng sao hồng, bầu sáng vàng, quầng sao, cụm sao cầu và một thiên hà vệ tinh.",
+      "author": "Free Model 3D",
+      "category": "Space",
+      "format": [
+        "GLB"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "featured": false,
+      "date": "2026-12-09",
+      "tags": [
+        "galaxy",
+        "space",
+        "stars",
+        "spiral",
+        "universe",
+        "astronomy"
+      ],
+      "modelFile": "model.glb",
+      "model": "models/spiral-galaxy/model.glb",
+      "archive": false,
+      "innerFile": null,
+      "innerFiles": null,
+      "kind": "glb",
+      "upAxis": null,
+      "uncompressedBytes": null,
+      "preview": "models/spiral-galaxy/preview.jpg",
+      "previewFile": "preview.jpg",
+      "files": [],
+      "sizeBytes": 18449364,
+      "triangles": 576092,
+      "vertices": 562150,
+      "dimensions": [
+        7.1975,
+        3.608,
+        6.0022
+      ],
+      "meshes": 24,
+      "materials": 24,
       "animations": 0,
       "source": null
     },

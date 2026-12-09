@@ -1,0 +1,23 @@
+{
+  "id": "spiral-galaxy",
+  "name": "Thiên hà xoắn ốc",
+  "description": "Thiên hà xoắn ốc có thanh ở lõi: hơn 100.000 ngôi sao, hai tay xoắn xanh với các vùng sao hồng, bầu sáng vàng, quầng sao, cụm sao cầu và một thiên hà vệ tinh.",
+  "author": "Free Model 3D",
+  "category": "Space",
+  "format": [
+    "GLB"
+  ],
+  "model": "model.glb",
+  "preview": "preview.jpg",
+  "license": "CC-BY-NC-4.0",
+  "featured": false,
+  "date": "2026-12-09",
+  "tags": [
+    "galaxy",
+    "space",
+    "stars",
+    "spiral",
+    "universe",
+    "astronomy"
+  ]
+}
