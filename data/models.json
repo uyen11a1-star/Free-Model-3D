@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 9,
+  "count": 10,
   "models": [
     {
       "id": "main-battle-tank",
@@ -40,6 +40,50 @@
       ],
       "meshes": 1,
       "materials": 12,
+      "animations": 0,
+      "source": null
+    },
+    {
+      "id": "rice-terraces",
+      "name": "Ruộng bậc thang",
+      "description": "Diorama ruộng bậc thang vùng cao Việt Nam: các thửa ruộng nước, lúa xanh, lúa chín, suối, nhà sàn, rừng thông và nón lá.",
+      "author": "Free Model 3D",
+      "category": "Environment",
+      "format": [
+        "GLB"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "featured": false,
+      "date": "2026-12-09",
+      "tags": [
+        "terrace",
+        "rice",
+        "vietnam",
+        "landscape",
+        "environment",
+        "diorama"
+      ],
+      "modelFile": "model.glb",
+      "model": "models/rice-terraces/model.glb",
+      "archive": false,
+      "innerFile": null,
+      "innerFiles": null,
+      "kind": "glb",
+      "upAxis": null,
+      "uncompressedBytes": null,
+      "preview": "models/rice-terraces/preview.jpg",
+      "previewFile": "preview.jpg",
+      "files": [],
+      "sizeBytes": 20349452,
+      "triangles": 588526,
+      "vertices": 552819,
+      "dimensions": [
+        8,
+        5.0607,
+        8
+      ],
+      "meshes": 1,
+      "materials": 25,
       "animations": 0,
       "source": null
     },

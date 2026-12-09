@@ -1,0 +1,23 @@
+{
+  "id": "rice-terraces",
+  "name": "Ruộng bậc thang",
+  "description": "Diorama ruộng bậc thang vùng cao Việt Nam: các thửa ruộng nước, lúa xanh, lúa chín, suối, nhà sàn, rừng thông và nón lá.",
+  "author": "Free Model 3D",
+  "category": "Environment",
+  "format": [
+    "GLB"
+  ],
+  "model": "model.glb",
+  "preview": "preview.jpg",
+  "license": "CC-BY-NC-4.0",
+  "featured": false,
+  "date": "2026-12-09",
+  "tags": [
+    "terrace",
+    "rice",
+    "vietnam",
+    "landscape",
+    "environment",
+    "diorama"
+  ]
+}
