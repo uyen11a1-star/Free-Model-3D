@@ -1,7 +1,53 @@
 {
   "version": 1,
-  "count": 18,
+  "count": 19,
   "models": [
+    {
+      "id": "round-shield",
+      "name": "Khiên Tròn",
+      "description": "Khiên tròn gỗ ghép ván bọc vành sắt, thiết kế gốc: mặt trước sơn đỏ kem chia tư, viền xanh, sơn bong tróc theo thời gian, ụ khiên bằng thép có gai nhỏ, bốn thanh đai sắt đóng đinh tán. Mặt sau có thanh cầm gỗ, giá đỡ sắt và hai vòng đai da đeo tay.",
+      "author": "Free Model 3D",
+      "category": "Props",
+      "format": [
+        "GLB"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "featured": false,
+      "date": "2026-12-10",
+      "tags": [
+        "shield",
+        "round shield",
+        "medieval",
+        "wood",
+        "iron",
+        "weapon",
+        "knight",
+        "viking"
+      ],
+      "modelFile": "model.glb",
+      "model": "models/round-shield/model.glb",
+      "archive": false,
+      "innerFile": null,
+      "innerFiles": null,
+      "kind": "glb",
+      "upAxis": null,
+      "uncompressedBytes": null,
+      "preview": "models/round-shield/preview.jpg",
+      "previewFile": "preview.jpg",
+      "files": [],
+      "sizeBytes": 8953040,
+      "triangles": 178504,
+      "vertices": 283076,
+      "dimensions": [
+        0.937,
+        0.937,
+        0.2357
+      ],
+      "meshes": 1,
+      "materials": 21,
+      "animations": 0,
+      "source": null
+    },
     {
       "id": "iron-sword",
       "name": "Kiếm Sắt",
