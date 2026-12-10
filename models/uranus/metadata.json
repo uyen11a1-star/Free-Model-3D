@@ -1,0 +1,24 @@
+{
+  "id": "uranus",
+  "name": "Thiên Vương Tinh",
+  "description": "Thiên Vương Tinh (Uranus) theo tỉ lệ thật (1 đơn vị = 1 bán kính hành tinh ≈ 25.559 km), trục quay nghiêng 98° nên vành đai dựng gần thẳng đứng. Có khí quyển xanh lam nhạt với mây metan, 10 vành đai tối và 5 vệ tinh lớn (Miranda, Ariel, Umbriel, Titania, Oberon). Bề rộng vành đai được phóng đại, vệ tinh phóng to 4 lần và đặt gần hơn thực tế để dễ quan sát.",
+  "author": "Free Model 3D",
+  "category": "Space",
+  "format": [
+    "GLB"
+  ],
+  "model": "model.glb",
+  "preview": "preview.jpg",
+  "license": "CC-BY-NC-4.0",
+  "featured": false,
+  "date": "2026-12-10",
+  "tags": [
+    "uranus",
+    "planet",
+    "space",
+    "ice giant",
+    "rings",
+    "astronomy",
+    "solar system"
+  ]
+}
