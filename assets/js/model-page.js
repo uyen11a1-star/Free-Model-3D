@@ -5,13 +5,24 @@ const id = new URLSearchParams(location.search).get('id');
 function fail(msg) { app.replaceChildren(el('div', { class: 'err', style: 'margin:30px 0', text: msg }), el('p', {}, el('a', { href: 'index.html', text: '← Về thư viện' }))); }
 let models;
 try { models = await FM.loadModels(); } catch (e) { fail(e.message); throw e; }
-const m = models.find(x => x.id === id);
-if (!m) { fail(id ? 'Không tìm thấy model "' + id + '".' : 'Thiếu tham số id. Ví dụ: model.html?id=ancient-tree'); }
+const cid = new URLSearchParams(location.search).get('c');
+async function loadCommunity(c) {
+  if (!FM.sb || !FM.sb.enabled) return null;
+  const r = await FM.sb.rest('community_models?select=*&status=eq.approved&limit=1&id=eq.' + encodeURIComponent(c));
+  const x = (await r.json())[0]; if (!x) return null;
+  const safe = String(x.name || 'model').replace(/[^\p{L}\p{N}._-]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'model';
+  return { id: 'c-' + x.id, name: x.name, description: x.description || '', category: x.category, tags: x.tags || [], author: x.author || 'Ẩn danh', license: x.license, format: ['GLB'], sizeBytes: x.size_bytes || 0,
+    model: FM.sb.pubUrl(x.glb_path), modelFile: safe + '.glb', preview: x.preview_path ? FM.sb.pubUrl(x.preview_path) : '', date: String(x.created_at || '').slice(0, 10), triangles: null, community: true };
+}
+let m;
+if (cid) { try { m = await loadCommunity(cid); } catch (e) { fail(e.message); throw e; } } else m = models.find(x => x.id === id);
+if (!m) { fail(cid ? 'Không tìm thấy model cộng đồng này (có thể chưa được duyệt hoặc đã bị gỡ).' : id ? 'Không tìm thấy model "' + id + '".' : 'Thiếu tham số id. Ví dụ: model.html?id=ancient-tree'); }
 else {
   document.title = m.name + ' – Free Model 3D';
   if (new URLSearchParams(location.search).has('capture')) document.body.classList.add('capture');
   FM.track('/m/' + m.id, m.name);
   const lic = LIC[m.license];
+  const commNote = m.community ? el('div', { class: 'lic', style: 'margin-top:12px', text: 'Model do thành viên cộng đồng đăng và đã được chủ web duyệt. Nếu thấy vi phạm bản quyền hoặc nội dung không phù hợp, hãy bấm Báo lỗi bên dưới.' }) : null;
   const loadBox = el('div', { class: 'ovl' }, m.preview ? el('img', { src: m.preview, alt: '' }) : null, el('div', { text: 'Model chỉ được tải khi bạn bấm xem (tiết kiệm dung lượng)' }),
     el('button', { class: 'dl', type: 'button', style: 'width:auto;padding:0 26px;height:46px;pointer-events:auto', text: 'Xem 3D · tải ' + fmtBytes(m.sizeBytes) }), (m.uncompressedBytes || m.sizeBytes) > 20e6 ? el('div', { style: 'font-size:13px', text: 'Model chi tiết cao (' + fmtNum(m.triangles) + ' tam giác) – máy yếu có thể chậm, bạn vẫn tải được file về.' }) : null);
   const stage = el('div', { class: 'stage' }, loadBox);
@@ -19,7 +30,7 @@ else {
   const btn = (t, f, p) => { const b = el('button', { class: 'tbtn', type: 'button', text: t }); if (p) b.setAttribute('aria-pressed', 'false'); b.onclick = () => f(b); return b; };
   const rows = [['Định dạng', m.format.join(', ')], ['Dung lượng', m.archive ? fmtBytes(m.sizeBytes) + ' (ZIP) · ' + fmtBytes(m.uncompressedBytes) + ' sau giải nén' : fmtBytes(m.sizeBytes)], ['Số tam giác', m.triangles != null ? fmtNum(m.triangles) : '—'], ['Số đỉnh', m.vertices ? fmtNum(m.vertices) : '—'],
     ['Kích thước', m.dimensions ? m.dimensions.map(v => +v.toPrecision(4)).join(' × ') + ' (đơn vị model)' : 'Chưa có dữ liệu'], ['Danh mục', m.category], ['Ngày đăng', m.date || '—']];
-  const dlUrl = m.model;
+  const dlUrl = m.community ? m.model + '?download=' + encodeURIComponent(m.modelFile) : m.model;
   const dl = el('a', { class: 'dl', href: dlUrl, download: m.modelFile }, el('span', { text: m.archive ? 'Tải xuống ZIP (chứa ' + m.innerFile + ') · ' + fmtBytes(m.sizeBytes) : 'Tải xuống ' + m.format[0] + ' · ' + fmtBytes(m.sizeBytes) }));
   dl.addEventListener('click', () => FM.track('/dl/' + m.id, 'Tải ' + m.name, true));
   const stat = el('div', { class: 'stat' });
@@ -30,8 +41,8 @@ else {
   const info = el('div', { class: 'info' }, el('h1', { text: m.name }), el('div', { class: 'by', text: 'Tác giả: ' + m.author }), el('p', { class: 'd', text: m.description }), dl, stat,
     el('div', { style: 'text-align:center;margin-top:10px' }, rep), el('table', { class: 'sp' }, rows.map(([a, b]) => el('tr', {}, el('td', { text: a }), el('td', { text: b })))),
     el('div', { class: 'lic' }, el('b', { text: 'Giấy phép: ' }), lic ? el('a', { href: lic[1], target: '_blank', rel: 'noopener', text: lic[0] }) : m.license, el('div', { style: 'margin-top:6px', text: lic ? lic[2] + ' Ghi công: "' + m.name + '" bởi ' + m.author + '.' : 'Xem điều khoản với tác giả trước khi sử dụng.' })),
-    m.preview ? el('div', { class: 'pv' }, el('img', { src: m.preview, alt: 'Ảnh preview ' + m.name, width: 84, height: 63 }), el('span', { text: 'Ảnh preview' })) : null);
-  app.replaceChildren(el('div', { class: 'crumb' }, el('a', { href: 'index.html', text: 'Thư viện' }), ' / ', m.category, ' / ', m.name),
+    commNote, m.preview ? el('div', { class: 'pv' }, el('img', { src: m.preview, alt: 'Ảnh preview ' + m.name, width: 84, height: 63 }), el('span', { text: 'Ảnh preview' })) : null);
+  app.replaceChildren(el('div', { class: 'crumb' }, el('a', { href: m.community ? 'community.html' : 'index.html', text: m.community ? 'Cộng đồng' : 'Thư viện' }), ' / ', m.category, ' / ', m.name),
     el('div', { class: 'detail' }, el('div', {}, stage, el('div', { class: 'help', text: 'Kéo để xoay · cuộn/chụm để zoom · chuột phải hoặc hai ngón để di chuyển' })), info));
   const rel = models.filter(x => x.id !== m.id).sort((a, b) => (b.category === m.category) - (a.category === m.category)).slice(0, 4);
   if (rel.length) app.append(el('section', { class: 'blk' }, el('h2', { text: 'Model liên quan' }), el('div', { class: 'grid' }, rel.map(FM.card))));

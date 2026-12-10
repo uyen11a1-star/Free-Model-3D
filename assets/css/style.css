@@ -59,3 +59,23 @@ footer .cols{row-gap:14px}
 .capture header.site,.capture footer.site,.capture .crumb,.capture .info,.capture .help,.capture .blk,.capture .tools{display:none!important}
 .capture .detail{display:block;padding:0}.capture .wrap{max-width:none;padding:0}.capture body,body.capture{background:#101014}
 .capture .stage{width:640px;height:480px;max-height:none;aspect-ratio:auto;border:0;border-radius:0}
+/* ---- cộng đồng / đăng model ---- */
+nav.main a.cta{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#1a1100;font-weight:700}
+nav.main a.cta:hover,nav.main a.cta.on{color:#1a1100;filter:brightness(1.08);background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.uwrap{max-width:720px;padding-top:26px}.uwrap h1{margin:0 0 6px;font-size:28px}.uwrap .sub{color:var(--mut);margin:0 0 22px}
+.uform{display:flex;flex-direction:column;gap:6px}
+.uform .fl{font-weight:600;margin-top:12px;font-size:15px}
+.uform input[type=text],.uform input[type=file],.uform select,.uform textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font:inherit;outline:none}
+.uform textarea{resize:vertical;min-height:96px}
+.uform input:focus,.uform select:focus,.uform textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px #ffb02030}
+.uform .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:600px){.uform .two{grid-template-columns:1fr}nav.main a{padding:8px 6px;font-size:13.5px}.logo span{display:none}}
+.uform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.uform .ck{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;color:var(--mut);cursor:pointer}.uform .ck input{margin-top:4px;width:20px;height:20px;flex:none}
+.uform .note{font-size:13px;color:var(--mut);margin:8px 0 14px}
+.upv{margin-top:10px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}.upv img{width:240px;height:auto;border-radius:12px;border:1px solid var(--line);background:var(--bg3)}
+.umsg{min-height:22px;margin-top:10px;font-size:14px;color:var(--mut)}.umsg.bad{color:#ffb3ad}
+.uform .dl:disabled{opacity:.55;cursor:wait}
+.ok{border:1px solid var(--line);background:var(--bg2);border-radius:var(--r);padding:26px;text-align:center}.ok h2{margin:0 0 10px}
+[hidden]{display:none!important}
+nav.main a{white-space:nowrap}
+.logo,.logo img{flex:none}.bar{gap:10px}

@@ -60,6 +60,26 @@
       return FM.el('a', { class: 'card', href: 'model.html?id=' + encodeURIComponent(m.id) }, im, tx);
     }
   };
+  /* ---- Cộng đồng: gọi Supabase bằng fetch thuần (không cần thư viện). Quyền được giới hạn bằng RLS phía server. ---- */
+  const SBC = CFG.supabase || {}, SBU = String(SBC.url || '').replace(/\/+$/, ''), SBK = String(SBC.key || '');
+  FM.sb = {
+    enabled: !!(SBU && SBK), base: SBU,
+    hdr(x) { return Object.assign({ apikey: SBK }, /^eyJ/.test(SBK) ? { Authorization: 'Bearer ' + SBK } : {}, x || {}); },
+    pubUrl(p) { return SBU + '/storage/v1/object/public/community/' + String(p).split('/').map(encodeURIComponent).join('/'); },
+    async rest(path, opt) {
+      opt = opt || {}; let r;
+      try { r = await fetch(SBU + '/rest/v1/' + path, Object.assign({}, opt, { headers: FM.sb.hdr(opt.headers) })); } catch (e) { throw new Error('Không kết nối được máy chủ cộng đồng. Kiểm tra mạng rồi thử lại.'); }
+      if (!r.ok) { let t = ''; try { t = await r.text(); } catch {} throw new Error('Máy chủ cộng đồng báo lỗi (HTTP ' + r.status + ')' + (t ? ': ' + t.slice(0, 200) : '')); }
+      return r;
+    },
+    card(r) {
+      const img = r.preview_path ? FM.el('img', { src: FM.sb.pubUrl(r.preview_path), alt: 'Xem trước ' + r.name, loading: 'lazy', decoding: 'async', width: 640, height: 480 }) : FM.el('div', { class: 'ph', text: '3D' });
+      const im = FM.el('div', { class: 'im' }, img, FM.el('span', { class: 'badge', text: r.category }));
+      const tx = FM.el('div', { class: 'tx' }, FM.el('h3', { text: r.name }), FM.el('p', { text: r.description || '' }),
+        FM.el('div', { class: 'meta' }, FM.el('span', { text: 'GLB' }), r.size_bytes ? FM.el('span', { text: FM.fmtBytes(r.size_bytes) }) : null, FM.el('span', { text: 'bởi ' + (r.author || 'Ẩn danh') })));
+      return FM.el('a', { class: 'card', href: 'model.html?c=' + encodeURIComponent(r.id) }, im, tx);
+    }
+  };
   const fc = document.querySelector('footer .cols'); if (fc) fc.append(FM.el('div', {}, FM.el('a', { href: FM.reportUrl(), target: '_blank', rel: 'noopener', text: 'Báo lỗi / góp ý' })));
   if (fc) {
     const st = FM.el('div', { class: 'ft-stat' }); fc.parentNode.append(st);
@@ -67,7 +87,7 @@
     FM.counts(['TOTAL']).then(([t]) => { if (t && t.unique) st.textContent = '👁 ' + t.unique.toLocaleString('vi-VN') + ' khách truy cập' + (isOwner() ? ' · ' + st.textContent : ''); });
   }
   const pg = location.pathname.split('/').pop() || 'index.html';
-  if (pg === 'index.html') FM.track('/', 'Trang chủ'); else if (pg === 'about.html') FM.track('/about', 'Giới thiệu');
+  if (pg === 'index.html') FM.track('/', 'Trang chủ'); else if (pg === 'about.html') FM.track('/about', 'Giới thiệu'); else if (pg === 'community.html') FM.track('/community', 'Cộng đồng');
   const page = location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('nav.main a').forEach(a => { if (a.getAttribute('href') === page || (page === 'model.html' && a.dataset.n === 'home')) a.classList.add('on'); });
 })();
