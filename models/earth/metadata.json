@@ -1,0 +1,25 @@
+{
+  "id": "earth",
+  "name": "Trái Đất",
+  "description": "Trái Đất dựng từ ảnh vệ tinh NASA Blue Marble (public domain): lục địa, đại dương, băng cực và địa hình nổi nhẹ, lớp mây riêng, đèn thành phố ban đêm phát sáng và quầng khí quyển xanh. Trục nghiêng 23,4°, tỉ lệ 1 đơn vị = 1 bán kính Trái Đất (≈ 6.371 km).",
+  "author": "Free Model 3D",
+  "category": "Space",
+  "format": [
+    "GLB"
+  ],
+  "model": "model.glb",
+  "preview": "preview.jpg",
+  "license": "CC-BY-NC-4.0",
+  "featured": false,
+  "date": "2026-12-10",
+  "tags": [
+    "earth",
+    "planet",
+    "space",
+    "globe",
+    "nasa",
+    "clouds",
+    "world",
+    "solar system"
+  ]
+}

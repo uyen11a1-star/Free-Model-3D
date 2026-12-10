@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 19,
+  "count": 20,
   "models": [
     {
       "id": "round-shield",
@@ -135,6 +135,52 @@
       ],
       "meshes": 13,
       "materials": 13,
+      "animations": 0,
+      "source": null
+    },
+    {
+      "id": "earth",
+      "name": "Trái Đất",
+      "description": "Trái Đất dựng từ ảnh vệ tinh NASA Blue Marble (public domain): lục địa, đại dương, băng cực và địa hình nổi nhẹ, lớp mây riêng, đèn thành phố ban đêm phát sáng và quầng khí quyển xanh. Trục nghiêng 23,4°, tỉ lệ 1 đơn vị = 1 bán kính Trái Đất (≈ 6.371 km).",
+      "author": "Free Model 3D",
+      "category": "Space",
+      "format": [
+        "GLB"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "featured": false,
+      "date": "2026-12-10",
+      "tags": [
+        "earth",
+        "planet",
+        "space",
+        "globe",
+        "nasa",
+        "clouds",
+        "world",
+        "solar system"
+      ],
+      "modelFile": "model.glb",
+      "model": "models/earth/model.glb",
+      "archive": false,
+      "innerFile": null,
+      "innerFiles": null,
+      "kind": "glb",
+      "upAxis": null,
+      "uncompressedBytes": null,
+      "preview": "models/earth/preview.jpg",
+      "previewFile": "preview.jpg",
+      "files": [],
+      "sizeBytes": 24221872,
+      "triangles": 518400,
+      "vertices": 260882,
+      "dimensions": [
+        2.6516,
+        2.6516,
+        2.1
+      ],
+      "meshes": 4,
+      "materials": 4,
       "animations": 0,
       "source": null
     },
