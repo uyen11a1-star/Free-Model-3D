@@ -1,0 +1,24 @@
+{
+  "id": "iron-sword",
+  "name": "Kiếm Sắt",
+  "description": "Kiếm sắt kiểu hiệp sĩ thiết kế gốc: lưỡi thép hai lưỡi có rãnh máng, khắc hoa văn đen, tấm chắn cong, chuôi bọc da quấn dây thép và đối trọng hình bánh xe. Vật liệu kim loại bóng phản chiếu ánh sáng môi trường.",
+  "author": "Free Model 3D",
+  "category": "Props",
+  "format": [
+    "GLB"
+  ],
+  "model": "model.glb",
+  "preview": "preview.jpg",
+  "license": "CC-BY-NC-4.0",
+  "featured": false,
+  "date": "2026-12-10",
+  "tags": [
+    "sword",
+    "iron",
+    "steel",
+    "metal",
+    "medieval",
+    "weapon",
+    "knight"
+  ]
+}
