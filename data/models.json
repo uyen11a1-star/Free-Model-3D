@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 15,
+  "count": 16,
   "models": [
     {
       "id": "lotus-pond",
@@ -130,6 +130,51 @@
       ],
       "meshes": 1,
       "materials": 12,
+      "animations": 0,
+      "source": null
+    },
+    {
+      "id": "the-sun",
+      "name": "Mặt Trời",
+      "description": "Mặt Trời theo tỉ lệ thật (1 đơn vị = 1 bán kính Mặt Trời = 696.340 km): bề mặt quang cầu có hạt granule, các nhóm vết đen, gai sắc cầu, tai lửa và nhật hoa với các tia.",
+      "author": "Free Model 3D",
+      "category": "Space",
+      "format": [
+        "GLB"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "featured": false,
+      "date": "2026-12-09",
+      "tags": [
+        "sun",
+        "star",
+        "space",
+        "solar",
+        "corona",
+        "astronomy",
+        "sunspot"
+      ],
+      "modelFile": "model.glb",
+      "model": "models/the-sun/model.glb",
+      "archive": false,
+      "innerFile": null,
+      "innerFiles": null,
+      "kind": "glb",
+      "upAxis": null,
+      "uncompressedBytes": null,
+      "preview": "models/the-sun/preview.jpg",
+      "previewFile": "preview.jpg",
+      "files": [],
+      "sizeBytes": 26742796,
+      "triangles": 608960,
+      "vertices": 483745,
+      "dimensions": [
+        6.3304,
+        4.252,
+        5.7534
+      ],
+      "meshes": 17,
+      "materials": 17,
       "animations": 0,
       "source": null
     },

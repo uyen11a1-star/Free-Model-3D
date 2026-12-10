@@ -1,0 +1,24 @@
+{
+  "id": "the-sun",
+  "name": "Mặt Trời",
+  "description": "Mặt Trời theo tỉ lệ thật (1 đơn vị = 1 bán kính Mặt Trời = 696.340 km): bề mặt quang cầu có hạt granule, các nhóm vết đen, gai sắc cầu, tai lửa và nhật hoa với các tia.",
+  "author": "Free Model 3D",
+  "category": "Space",
+  "format": [
+    "GLB"
+  ],
+  "model": "model.glb",
+  "preview": "preview.jpg",
+  "license": "CC-BY-NC-4.0",
+  "featured": false,
+  "date": "2026-12-09",
+  "tags": [
+    "sun",
+    "star",
+    "space",
+    "solar",
+    "corona",
+    "astronomy",
+    "sunspot"
+  ]
+}
