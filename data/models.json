@@ -1,7 +1,55 @@
 {
   "version": 1,
-  "count": 20,
+  "count": 21,
   "models": [
+    {
+      "id": "iron-axe",
+      "name": "Rìu Sắt",
+      "description": "Rìu chiến sắt cũ kiểu có râu (bearded axe) thiết kế gốc: lưỡi thép có vết rỗ, mẻ mép, hoa văn khắc đen và những mảng rỉ sét nâu cam; ống cán và búa tròn phía sau, hai tấm ốp sắt đóng đinh tán, cán gỗ có vân, đoạn nắm bọc da quấn dây. Màu rỉ và độ sần được tô bằng màu đỉnh (vertex color), không dùng ảnh texture.",
+      "author": "Free Model 3D",
+      "category": "Props",
+      "format": [
+        "GLB"
+      ],
+      "license": "CC-BY-NC-4.0",
+      "featured": false,
+      "date": "2026-12-11",
+      "tags": [
+        "axe",
+        "iron",
+        "steel",
+        "metal",
+        "medieval",
+        "weapon",
+        "viking",
+        "battle axe",
+        "rusty",
+        "worn"
+      ],
+      "modelFile": "model.glb",
+      "model": "models/iron-axe/model.glb",
+      "archive": false,
+      "innerFile": null,
+      "innerFiles": null,
+      "kind": "glb",
+      "upAxis": null,
+      "uncompressedBytes": null,
+      "preview": "models/iron-axe/preview.jpg",
+      "previewFile": "preview.jpg",
+      "files": [],
+      "sizeBytes": 6768108,
+      "triangles": 220076,
+      "vertices": 183532,
+      "dimensions": [
+        0.3361,
+        0.9885,
+        0.0726
+      ],
+      "meshes": 1,
+      "materials": 15,
+      "animations": 0,
+      "source": null
+    },
     {
       "id": "round-shield",
       "name": "Khiên Tròn",
