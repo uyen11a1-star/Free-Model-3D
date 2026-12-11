@@ -111,3 +111,11 @@ Web gửi: lượt xem trang chủ/About/mỗi model (`/m/<id>`) và sự kiện
 
 ## Model mẫu
 `models/ancient-oak` (631 nghìn tam giác) và `models/pirate-island` (1,06 triệu tam giác) do dự án tự tạo, đều dạng ZIP, dùng làm ví dụ. Model rất nặng có thể chậm trên máy yếu; luôn tải được file về.
+
+## SEO và chia sẻ link (trang tĩnh cho từng model)
+Sau khi thêm/sửa model, chạy thêm:
+```bash
+node scripts/generate-models.js && node scripts/build-seo.js
+```
+Lệnh thứ hai tạo `m/<id>.html` (tiêu đề, mô tả, ảnh xem trước, dữ liệu có cấu trúc cho Google) và `sitemap.xml`. Hãy commit cả thư mục `m/` và `sitemap.xml`.
+Link nên chia sẻ: `https://uyen11a1-star.github.io/Free-Model-3D/m/<id>.html`. Link cũ `model.html?id=<id>` vẫn chạy.

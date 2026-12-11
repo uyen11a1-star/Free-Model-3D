@@ -57,7 +57,7 @@
       const im = FM.el('div', { class: 'im' }, img, FM.el('span', { class: 'badge', text: m.category }));
       const tx = FM.el('div', { class: 'tx' }, FM.el('h3', { text: m.name }), FM.el('p', { text: m.description }),
         FM.el('div', { class: 'meta' }, FM.el('span', { text: m.format.join('/') }), FM.el('span', { text: FM.fmtBytes(m.sizeBytes) }), m.triangles ? FM.el('span', { text: FM.fmtNum(m.triangles) + ' tam giác' }) : null));
-      return FM.el('a', { class: 'card', href: 'model.html?id=' + encodeURIComponent(m.id) }, im, tx);
+      return FM.el('a', { class: 'card', href: 'm/' + encodeURIComponent(m.id) + '.html' }, im, tx);
     }
   };
   /* ---- Cộng đồng: gọi Supabase bằng fetch thuần (không cần thư viện). Quyền được giới hạn bằng RLS phía server. ---- */
@@ -89,5 +89,5 @@
   const pg = location.pathname.split('/').pop() || 'index.html';
   if (pg === 'index.html') FM.track('/', 'Trang chủ'); else if (pg === 'about.html') FM.track('/about', 'Giới thiệu'); else if (pg === 'community.html') FM.track('/community', 'Cộng đồng');
   const page = location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('nav.main a').forEach(a => { if (a.getAttribute('href') === page || (page === 'model.html' && a.dataset.n === 'home')) a.classList.add('on'); });
+  document.querySelectorAll('nav.main a').forEach(a => { if (a.getAttribute('href') === page || ((page === 'model.html' || /\/m\/[^/]+$/.test(location.pathname)) && a.dataset.n === 'home')) a.classList.add('on'); });
 })();

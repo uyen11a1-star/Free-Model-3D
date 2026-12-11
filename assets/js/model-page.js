@@ -1,7 +1,7 @@
 const { el, fmtBytes, fmtNum } = FM;
 const app = document.getElementById('app');
 const LIC = { 'CC-BY-NC-4.0': ['CC BY-NC 4.0', 'https://creativecommons.org/licenses/by-nc/4.0/', 'Được dùng phi thương mại, chỉnh sửa và chia sẻ lại; bắt buộc ghi công tác giả. Dùng thương mại cần được tác giả cho phép riêng.'], 'CC0-1.0': ['CC0 1.0', 'https://creativecommons.org/publicdomain/zero/1.0/', 'Phạm vi công cộng: dùng tự do, kể cả thương mại.'], 'CC-BY-4.0': ['CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/', 'Được dùng cả thương mại, bắt buộc ghi công tác giả.'] };
-const id = new URLSearchParams(location.search).get('id');
+const id = window.FM_ID || new URLSearchParams(location.search).get('id');
 function fail(msg) { app.replaceChildren(el('div', { class: 'err', style: 'margin:30px 0', text: msg }), el('p', {}, el('a', { href: 'index.html', text: '← Về thư viện' }))); }
 let models;
 try { models = await FM.loadModels(); } catch (e) { fail(e.message); throw e; }
@@ -18,7 +18,8 @@ let m;
 if (cid) { try { m = await loadCommunity(cid); } catch (e) { fail(e.message); throw e; } } else m = models.find(x => x.id === id);
 if (!m) { fail(cid ? 'Không tìm thấy model cộng đồng này (có thể chưa được duyệt hoặc đã bị gỡ).' : id ? 'Không tìm thấy model "' + id + '".' : 'Thiếu tham số id. Ví dụ: model.html?id=ancient-tree'); }
 else {
-  document.title = m.name + ' – Free Model 3D';
+  if (!window.FM_ID) document.title = m.name + ' – Free Model 3D';
+  if (!window.FM_ID && !m.community && !document.querySelector('link[rel=canonical]')) { const c = document.createElement('link'); c.rel = 'canonical'; c.href = new URL('m/' + encodeURIComponent(m.id) + '.html', document.baseURI).href; document.head.append(c); }
   if (new URLSearchParams(location.search).has('capture')) document.body.classList.add('capture');
   FM.track('/m/' + m.id, m.name);
   const lic = LIC[m.license];
@@ -60,7 +61,7 @@ else {
   async function loadObject(THREE, bar, msg) {
     // Tải file (ZIP được giải nén ngay trong trình duyệt, không mất dữ liệu) rồi dựng bằng loader đúng định dạng.
     const kind = m.kind || (m.modelFile.split('.').pop().toLowerCase());
-    const base = new URL(m.model, location.href).href.replace(/[^/]*$/, ''); const blobs = {}; let main, mtlText = null;
+    const base = new URL(m.model, document.baseURI).href.replace(/[^/]*$/, ''); const blobs = {}; let main, mtlText = null;
     if (m.archive) {
       const zip = await fetchBytes(m.model, bar); msg.textContent = 'Đang giải nén…'; await new Promise(r => setTimeout(r, 30));
       const { unzipSync } = await import('../vendor/fflate/fflate.js');
