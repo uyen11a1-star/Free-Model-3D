@@ -1,0 +1,14 @@
+{
+  "id": "trex-skeleton",
+  "name": "Bộ Xương T-Rex Trên Bệ Đá",
+  "description": "Bộ xương khủng long bạo chúa (T-rex) nguyên con trưng bày trên bệ đá như trong bảo tàng: sọ có hốc mắt, hốc mũi và hàm mở với đủ răng, cột sống 64 đốt từ cổ đến chóp đuôi, 12 đôi xương sườn, xương bụng, xương chậu, hai chân ba ngón có vuốt, hai tay nhỏ, cùng giá đỡ sắt. Tạo hình theo giải phẫu T-rex chung, không đo đạc theo một mẫu hóa thạch cụ thể.",
+  "author": "Free Model 3D",
+  "category": "Nature",
+  "format": ["GLB"],
+  "model": "model.glb",
+  "preview": "preview.jpg",
+  "license": "CC-BY-NC-4.0",
+  "featured": false,
+  "date": "2026-12-11",
+  "tags": ["dinosaur","t-rex","tyrannosaurus","skeleton","fossil","museum","bones","skull"]
+}
